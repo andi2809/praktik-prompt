@@ -11,10 +11,14 @@ const own = (app, role) => {
   app.main.innerHTML = `<section class="container section empty card"><h1>${app.user ? 'Akses tidak sesuai peran' : 'Masuk untuk melanjutkan'}</h1><p>${app.user ? 'Halaman ini khusus untuk akun ' + (role === 'client' ? 'klien.' : 'penyedia jasa.') : 'Masuk atau daftar untuk membuka ruang kerja ini.'}</p><a class="btn btn-primary" href="${url(app.user ? app.user.role === 'client' ? 'client-dashboard' : 'provider-dashboard' : 'login')}">${app.user ? 'Buka dashboard' : 'Masuk'}</a></section>`;
   return false;
 };
-const badge = value => `<span class="badge">${String(value || '')}</span>`;
+const badgeTone = {'Selesai':'success','Diterima':'success','Aktif':'success','Disetujui':'success','Menunggu Konfirmasi':'warning','Menunggu Review':'warning','Revisi Diminta':'warning','Menunggu':'warning','Ditolak':'error','Dibatalkan':'error','Ditutup':'error','Dalam Pengerjaan':'info','Dikirim':'info','Terbuka':'info','Baru':'info'};
+const badgeLabel = {open:'Terbuka',closed:'Ditutup',active:'Aktif',paused:'Dijeda',archived:'Diarsipkan',pending:'Menunggu',accepted:'Disetujui',rejected:'Ditolak'};
+const badge = (app, value) => { const key = String(value == null ? '' : value); const text = badgeLabel[key] || key; const tone = badgeTone[text]; return `<span class="badge${tone ? ` badge-${tone}` : ''}">${$(app,text)}</span>`; };
+const tnum = value => `<span style="font-variant-numeric:tabular-nums">${value}</span>`;
+const arrowRight = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>`;
 const heading = (title, intro = '', action = '') => `<div class="page-head"><div><p class="eyebrow">Ruang kerja</p><h1>${title}</h1>${intro ? `<p class="muted">${intro}</p>` : ''}</div>${action}</div>`;
-const empty = (title, description, link, label) => `<div class="empty card"><h3>${title}</h3><p class="muted">${description}</p>${link ? `<a class="btn btn-primary" href="${link}">${label}</a>` : ''}</div>`;
-const field = (label, name, value = '', type = 'text', extra = '') => `<label class="form-field"><span>${label}</span><input name="${name}" type="${type}" value="${value}" ${extra}></label>`;
+const empty = (title, description, link, label) => `<div class="empty card"><h2>${title}</h2><p class="muted">${description}</p>${link ? `<a class="btn btn-primary" href="${link}">${label}</a>` : ''}</div>`;
+const field = (label, name, value = '', type = 'text', extra = '') => { const hints = type === 'number' ? ' inputmode="numeric"' : type === 'url' ? ' autocomplete="url" inputmode="url"' : ''; return `<label class="form-field"><span>${label}</span><input name="${name}" type="${type}" value="${value}" ${extra}${hints}></label>`; };
 const area = (label, name, value = '', extra = '') => `<label class="form-field"><span>${label}</span><textarea name="${name}" rows="5" ${extra}>${value}</textarea></label>`;
 const choice = (label, name, options, selected = '') => `<label class="form-field"><span>${label}</span><select name="${name}">${options.map(v => { const [key, text] = Array.isArray(v) ? v : [v, v]; return `<option value="${key}" ${String(key) === String(selected) ? 'selected' : ''}>${text}</option>`; }).join('')}</select></label>`;
 
@@ -40,16 +44,18 @@ function mountDashboard(app, role) {
     ['Pendapatan simulasi', format(app, completed.reduce((n,o) => n + Number(o.price || 0), 0))]
   ];
   const links = isClient ? [['Pesanan saya','orders'],['Proyek saya','my-projects'],['Terbitkan proyek','create-project'],['Jasa tersimpan','saved'],['Pesan','messages']] : [['Pesanan masuk','provider-orders'],['Jasa saya','my-services'],['Buat jasa','create-service'],['Proposal saya','my-proposals'],['Pendapatan','earnings'],['Portofolio','portfolio']];
-  app.main.innerHTML = `<div class="container section dashboard">${heading(`Halo, ${$(app, user.name.split(' ')[0])}`, isClient ? 'Kelola pesanan dan temukan talenta untuk proyekmu.' : 'Pantau jasa, proposal, dan pekerjaanmu.')}
-    <div class="metric-grid">${metrics.map(([label,value]) => `<div class="card metric"><span class="muted">${label}</span><strong>${value}</strong></div>`).join('')}</div>
-    <div class="dashboard-layout"><aside class="card sidebar"><h3>Akses cepat</h3>${links.map(([label,page]) => `<a class="side-link" href="${url(page)}">${label} <span aria-hidden="true">↗</span></a>`).join('')}</aside>
+  const action = isClient ? `<a class="btn btn-primary" href="${url('services')}">Cari talenta</a>` : `<a class="btn btn-primary" href="${url('create-service')}">Buat jasa</a>`;
+  app.main.innerHTML = `<div class="container section dashboard">${heading(`Halo, ${$(app, user.name.split(' ')[0])}`, isClient ? 'Kelola pesanan dan temukan talenta untuk proyekmu.' : 'Pantau jasa, proposal, dan pekerjaanmu.', action)}
+    <div class="metric-grid">${metrics.map(([label,value]) => `<div class="card metric"><span class="muted">${label}</span><strong style="font-variant-numeric:tabular-nums">${value}</strong></div>`).join('')}</div>
+    <div class="dashboard-layout"><aside class="card sidebar"><h2>Akses cepat</h2>${links.map(([label,page]) => `<a class="side-link" href="${url(page)}" style="display:flex;align-items:center;justify-content:space-between;gap:8px">${label}${arrowRight}</a>`).join('')}</aside>
     <div class="dashboard-main"><section class="card"><div class="section-head"><h2>Pesanan terbaru</h2><a href="${url(isClient ? 'orders' : 'provider-orders')}">Lihat semua</a></div>${orders.length ? orders.slice().sort((a,b) => (b.createdAt || '').localeCompare(a.createdAt || '')).slice(0,4).map(o => orderRow(app,o)).join('') : empty('Belum ada pesanan','Mulai dari marketplace untuk membuat pesanan pertamamu.',url(isClient ? 'services' : 'projects'),isClient ? 'Jelajahi jasa' : 'Cari proyek')}</section>
-    <section class="card"><div class="section-head"><h2>${isClient ? 'Proyek dan proposal' : 'Peluang baru'}</h2><a href="${url(isClient ? 'my-projects' : 'projects')}">Lihat semua</a></div>${isClient ? `<p>${projects.length} proyek diterbitkan · ${proposals.filter(p => projects.some(x => x.id === p.projectId)).length} proposal diterima</p>${projects.slice(0,3).map(p => `<div class="list-row"><div><strong>${$(app,p.title)}</strong><p class="muted">${badge(p.status)} · ${proposals.filter(q => q.projectId === p.id).length} proposal</p></div><a href="${url('manage-project',{id:p.id})}">Kelola</a></div>`).join('')}` : app.db.getCollection('projects').filter(p => p.status === 'open').slice(0,3).map(p => `<div class="list-row"><div><strong>${$(app,p.title)}</strong><p class="muted">${format(app,p.budget || p.maximumBudget)}</p></div><a href="${url('project',{id:p.id})}">Lihat</a></div>`).join('')}</section></div></div></div>`;
+    <section class="card"><div class="section-head"><h2>${isClient ? 'Proyek dan proposal' : 'Peluang baru'}</h2><a href="${url(isClient ? 'my-projects' : 'projects')}">Lihat semua</a></div>${isClient ? `<p>${tnum(projects.length)} proyek diterbitkan · ${tnum(proposals.filter(p => projects.some(x => x.id === p.projectId)).length)} proposal diterima</p>${projects.slice(0,3).map(p => `<div class="list-row"><div><strong>${$(app,p.title)}</strong><p class="muted">${badge(app,p.status)} · ${tnum(proposals.filter(q => q.projectId === p.id).length)} proposal</p></div><a href="${url('manage-project',{id:p.id})}">Kelola</a></div>`).join('')}` : app.db.getCollection('projects').filter(p => p.status === 'open').slice(0,3).map(p => `<div class="list-row"><div><strong>${$(app,p.title)}</strong><p class="muted">${tnum(format(app,p.budget || p.maximumBudget))}</p></div><a href="${url('project',{id:p.id})}">Lihat</a></div>`).join('')}</section></div></div></div>`;
   return true;
 }
 
 function orderRow(app, o) {
-  return `<div class="list-row"><div><strong>${$(app,o.title || app.db.getById('services',o.serviceId)?.title || 'Pekerjaan proyek')}</strong><p class="muted">${$(app,o.id)} · ${$(app,nameOf(app, app.user?.role === 'client' ? o.providerId : o.clientId))} · ${format(app,o.price)}</p></div><div>${badge($(app,o.status))} <a href="${url('order',{id:o.id})}">Detail →</a></div></div>`;
+  const peer = nameOf(app, app.user?.role === 'client' ? o.providerId : o.clientId);
+  return `<div class="list-row"><div style="min-width:0"><strong>${$(app,o.title || app.db.getById('services',o.serviceId)?.title || 'Pekerjaan proyek')}</strong><p class="muted">${tnum($(app,o.id))} · ${$(app,peer)} · ${tnum(format(app,o.price))}</p></div><div style="display:flex;align-items:center;gap:12px;flex:none;flex-wrap:wrap;justify-content:flex-end">${badge(app,o.status)}<a href="${url('order',{id:o.id})}">Detail</a></div></div>`;
 }
 
 function mountOrders(app, providerOnly = false) {
@@ -58,15 +64,15 @@ function mountOrders(app, providerOnly = false) {
   const filter = app.params.get('status') || '';
   const records = app.db.getCollection('orders').filter(o => o[providerOnly ? 'providerId' : 'clientId'] === app.user.id);
   const results = filter ? records.filter(o => o.status === filter) : records;
-  app.main.innerHTML = `<div class="container section">${heading(providerOnly ? 'Pesanan masuk' : 'Pesanan saya','Semua status diperbarui dari aktivitas di akun demo.')}<div class="tabs"><a class="${!filter ? 'active' : ''}" href="${url(providerOnly ? 'provider-orders' : 'orders')}">Semua (${records.length})</a>${['Menunggu Konfirmasi','Dalam Pengerjaan','Menunggu Review','Selesai'].map(s => `<a class="${filter === s ? 'active' : ''}" href="${url(providerOnly ? 'provider-orders' : 'orders',{status:s})}">${s}</a>`).join('')}</div><div class="card">${results.length ? results.slice().reverse().map(o => orderRow(app,o)).join('') : empty('Belum ada pesanan pada status ini','Pesanan akan muncul setelah ada transaksi simulasi.',url(providerOnly ? 'projects' : 'services'),'Jelajahi marketplace')}</div></div>`;
+  app.main.innerHTML = `<div class="container section">${heading(providerOnly ? 'Pesanan masuk' : 'Pesanan saya','Semua status diperbarui dari aktivitas di akun demo.')}<div class="tabs" role="navigation" aria-label="Filter status pesanan"><a class="${!filter ? 'active' : ''}" href="${url(providerOnly ? 'provider-orders' : 'orders')}"${!filter ? ' aria-current="page"' : ''}>Semua (${records.length})</a>${['Menunggu Konfirmasi','Dalam Pengerjaan','Menunggu Review','Selesai'].map(s => `<a class="${filter === s ? 'active' : ''}" href="${url(providerOnly ? 'provider-orders' : 'orders',{status:s})}"${filter === s ? ' aria-current="page"' : ''}>${s}</a>`).join('')}</div><div class="card">${results.length ? results.slice().reverse().map(o => orderRow(app,o)).join('') : empty('Belum ada pesanan pada status ini','Pesanan akan muncul setelah ada transaksi simulasi.',url(providerOnly ? 'projects' : 'services'),'Jelajahi marketplace')}</div></div>`;
   return true;
 }
 
 function mountCheckout(app) {
   if (!own(app,'client')) return true;
   const service = app.db.getById('services',app.params.get('id'));
-  if (!service || service.status !== 'active') { app.main.innerHTML = `<div class="container section">${empty('Jasa tidak tersedia','Pilih jasa lain yang masih aktif.',url('services'),'Jelajahi jasa')}</div>`; return true; }
-  if (service.providerId === app.user.id) { app.main.innerHTML = '<div class="container section empty">Tidak dapat memesan jasa sendiri.</div>'; return true; }
+  if (!service || service.status !== 'active') { app.main.innerHTML = `<div class="container section">${heading('Checkout simulasi')}${empty('Jasa tidak tersedia','Pilih jasa lain yang masih aktif.',url('services'),'Jelajahi jasa')}</div>`; return true; }
+  if (service.providerId === app.user.id) { app.main.innerHTML = `<div class="container section">${heading('Checkout simulasi')}<div class="empty">Tidak dapat memesan jasa sendiri.</div></div>`; return true; }
   const key = `kerjainaja_checkout_${app.user.id}_${service.id}`;
   let state = {};
   try { state = JSON.parse(sessionStorage.getItem(key) || '{}'); } catch (_) { state = {}; }
@@ -77,7 +83,7 @@ function mountCheckout(app) {
   let chosen = packages.find(p => p.name === state.packageName) || packages[0];
   state.packageName = chosen.name;
   let step = Math.max(1, Math.min(3,Number(state.step || 1)));
-  if (state.orderId) { app.main.innerHTML = `<div class="container section">${empty('Pesanan sebelumnya sudah dibuat','Buka pesanan yang ada atau mulai pesanan baru untuk jasa ini.',url('order',{id:state.orderId}),'Lihat pesanan')}<a class="btn btn-outline" href="${url('checkout',{id:service.id,new:'1'})}">Buat pesanan baru</a></div>`; return true; }
+  if (state.orderId) { app.main.innerHTML = `<div class="container section">${heading('Checkout simulasi')}${empty('Pesanan sebelumnya sudah dibuat','Buka pesanan yang ada atau mulai pesanan baru untuk jasa ini.',url('order',{id:state.orderId}),'Lihat pesanan')}<a class="btn btn-outline" href="${url('checkout',{id:service.id,new:'1'})}">Buat pesanan baru</a></div>`; return true; }
   const save = () => { try { sessionStorage.setItem(key,JSON.stringify(state)); } catch (_) { app.toast('Penyimpanan sementara browser tidak tersedia.','error'); } };
   function paint() {
     chosen = packages.find(p => p.name === state.packageName) || packages[0];
@@ -114,17 +120,17 @@ function mountCheckout(app) {
 }
 
 function mountOrderSuccess(app) {
-  if (!app.auth()) { app.main.innerHTML = `<div class="container section">${empty('Masuk untuk melihat pesanan','Detail pesanan hanya tersedia untuk pihak yang terlibat.',url('login'),'Masuk')}</div>`; return true; }
+  if (!app.auth()) { app.main.innerHTML = `<div class="container section">${heading('Pesanan simulasi dibuat')}${empty('Masuk untuk melihat pesanan','Detail pesanan hanya tersedia untuk pihak yang terlibat.',url('login'),'Masuk')}</div>`; return true; }
   const order = app.db.getById('orders',app.params.get('id'));
-  if (!order || ![order.clientId,order.providerId].includes(app.user.id)) { app.main.innerHTML = `<div class="container section">${empty('Pesanan tidak ditemukan','Periksa daftar pesanan milik akun ini.',url(app.user.role === 'client' ? 'orders' : 'provider-orders'),'Lihat pesanan')}</div>`; return true; }
-  app.main.innerHTML = `<div class="container section success-page"><div class="card"><span class="success-mark">✓</span><h1>Pesanan simulasi dibuat</h1><p>Nomor pesanan <strong>${$(app,order.id)}</strong></p><p>${$(app,order.title)} · ${format(app,order.price)} · ${badge($(app,order.status))}</p><p class="muted">Penyedia akan melihat notifikasi pesanan ini. Tidak ada transaksi pembayaran sungguhan.</p><div class="form-actions"><a class="btn btn-primary" href="${url('order',{id:order.id})}">Lihat pesanan</a><a class="btn btn-outline" href="${url('messages',{user:order.providerId,order:order.id})}">Hubungi penyedia</a><a href="${url('services')}">Kembali ke marketplace</a></div></div></div>`;
+  if (!order || ![order.clientId,order.providerId].includes(app.user.id)) { app.main.innerHTML = `<div class="container section">${heading('Pesanan simulasi dibuat')}${empty('Pesanan tidak ditemukan','Periksa daftar pesanan milik akun ini.',url(app.user.role === 'client' ? 'orders' : 'provider-orders'),'Lihat pesanan')}</div>`; return true; }
+  app.main.innerHTML = `<div class="container section success-page"><div class="card"><span class="success-mark">✓</span><h1>Pesanan simulasi dibuat</h1><p>Nomor pesanan <strong>${$(app,order.id)}</strong></p><p>${$(app,order.title)} · ${format(app,order.price)} · ${badge(app,order.status)}</p><p class="muted">Penyedia akan melihat notifikasi pesanan ini. Tidak ada transaksi pembayaran sungguhan.</p><div class="form-actions"><a class="btn btn-primary" href="${url('order',{id:order.id})}">Lihat pesanan</a><a class="btn btn-outline" href="${url('messages',{user:order.providerId,order:order.id})}">Hubungi penyedia</a><a href="${url('services')}">Kembali ke marketplace</a></div></div></div>`;
   return true;
 }
 
 function mountOrderDetail(app) {
-  if (!app.auth()) { app.main.innerHTML = `<div class="container section">${empty('Masuk untuk melihat pesanan','Detail pesanan hanya tersedia untuk pihak yang terlibat.',url('login'),'Masuk')}</div>`; return true; }
+  if (!app.auth()) { app.main.innerHTML = `<div class="container section">${heading('Pesanan')}${empty('Masuk untuk melihat pesanan','Detail pesanan hanya tersedia untuk pihak yang terlibat.',url('login'),'Masuk')}</div>`; return true; }
   const order = app.db.getById('orders',app.params.get('id'));
-  if (!order || ![order.clientId,order.providerId].includes(app.user.id)) { app.main.innerHTML = `<div class="container section">${empty('Pesanan tidak ditemukan atau tidak dapat diakses','Hanya pihak yang terlibat dapat membuka detail pesanan.',url(app.user.role === 'client' ? 'orders' : 'provider-orders'),'Daftar pesanan')}</div>`; return true; }
+  if (!order || ![order.clientId,order.providerId].includes(app.user.id)) { app.main.innerHTML = `<div class="container section">${heading('Pesanan')}${empty('Pesanan tidak ditemukan atau tidak dapat diakses','Hanya pihak yang terlibat dapat membuka detail pesanan.',url(app.user.role === 'client' ? 'orders' : 'provider-orders'),'Daftar pesanan')}</div>`; return true; }
   const client = app.user.id === order.clientId, peerId = client ? order.providerId : order.clientId;
   const actions = client ? {
     'Menunggu Konfirmasi':[['Batalkan pesanan','Dibatalkan','danger']],
@@ -136,21 +142,44 @@ function mountOrderDetail(app) {
     'Dalam Pengerjaan':[['Perbarui progres','progress','outline'],['Kirim hasil pekerjaan','Menunggu Review','primary']],
     'Revisi Diminta':[['Mulai revisi','Dalam Pengerjaan','primary']]
   };
-  app.main.innerHTML = `<div class="container section"><a href="${url(client ? 'orders' : 'provider-orders')}">← Kembali ke pesanan</a>${heading(`Pesanan ${$(app,order.id)}`,`${$(app,order.title || 'Proyek freelance')} · dibuat ${app.date(order.createdAt)}`)}<div class="detail-layout"><div class="main-stack"><section class="card"><div class="section-head"><h2>Status pekerjaan</h2>${badge($(app,order.status))}</div><div class="progress-track"><span style="width:${Math.max(0,Math.min(100,Number(order.progress)||0))}%"></span></div><p class="muted">Progres ${Number(order.progress)||0}%</p>${(actions[order.status] || []).map(([label,target,style]) => `<button class="btn btn-${style}" data-action="${target}">${label}</button>`).join(' ')}<a class="btn btn-outline" href="${url('messages',{user:peerId,order:order.id})}">Hubungi ${client ? 'penyedia' : 'klien'}</a></section>
+  const progress = Math.max(0, Math.min(100, Number(order.progress) || 0));
+  const actionWeight = {primary:0,outline:1,danger:2};
+  const nextActions = (actions[order.status] || []).slice().sort((a,b) => (actionWeight[a[2]] ?? 3) - (actionWeight[b[2]] ?? 3));
+  app.main.innerHTML = `<div class="container section"><a href="${url(client ? 'orders' : 'provider-orders')}">← Kembali ke pesanan</a>${heading(`Pesanan ${$(app,order.id)}`,`${$(app,order.title || 'Proyek freelance')} · dibuat ${app.date(order.createdAt)}`)}<div class="detail-layout"><div class="main-stack"><section class="card"><div class="section-head"><h2>Status pekerjaan</h2>${badge(app,order.status)}</div><div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}" aria-label="Progres pekerjaan"><span style="width:${progress}%"></span></div><p class="muted">Progres ${tnum(`${progress}%`)}</p><div class="status-actions">${nextActions.map(([label,target,style]) => `<button class="btn btn-${style}" data-action="${target}">${label}</button>`).join('')}<a class="btn btn-outline" href="${url('messages',{user:peerId,order:order.id})}">Hubungi ${client ? 'penyedia' : 'klien'}</a></div></section>
     <section class="card"><h2>Kebutuhan proyek</h2><p>${$(app,order.requirements || 'Tidak ada catatan khusus.')}</p>${order.deadline ? `<p class="muted">Tenggat: ${app.date(order.deadline)}</p>` : ''}</section>
     <section class="card"><h2>Hasil & revisi</h2>${(order.deliverables || []).length ? order.deliverables.map(d => `<div class="list-row"><div><strong>Hasil pekerjaan</strong><p>${$(app,d.text || d.description || d.note || d.name || '')}</p><small class="muted">${app.date(d.at || d.createdAt)}</small></div></div>`).join('') : '<p class="muted">Belum ada hasil dikirim.</p>'}${(order.revisions || []).map(r => `<div class="list-row"><div><strong>Permintaan revisi</strong><p>${$(app,r.text || r.description || r.note || '')}</p></div></div>`).join('')}</section>
-    <section class="card"><h2>Riwayat aktivitas</h2><ol class="timeline">${(order.history || order.activityTimeline || []).slice().reverse().map(h => `<li><strong>${$(app,h.status || h.text)}</strong><p class="muted">${app.date(h.at || h.createdAt)} ${h.text && h.status ? `· ${$(app,h.text)}` : ''}</p></li>`).join('')}</ol></section></div>
-    <aside class="card sidebar"><h3>Ringkasan transaksi demo</h3><p>${order.serviceId ? `Jasa: ${$(app,app.db.getById('services',order.serviceId)?.title || order.title)}` : `Proyek: ${$(app,app.db.getById('projects',order.projectId)?.title || order.title)}`}</p><p>Paket: ${$(app,order.packageName || 'Kesepakatan proyek')}</p><div class="list-row"><span>Klien</span><strong>${$(app,nameOf(app,order.clientId))}</strong></div><div class="list-row"><span>Penyedia</span><strong>${$(app,nameOf(app,order.providerId))}</strong></div><div class="list-row"><span>Total</span><strong>${format(app,order.price)}</strong></div><small class="muted">Seluruh pembayaran dan pendapatan bersifat simulasi.</small></aside></div></div>`;
+    <section class="card"><h2>Riwayat aktivitas</h2><ol class="timeline">${(order.history || order.activityTimeline || []).slice().reverse().map(h => `<li>${h.status ? badge(app,h.status) : `<strong>${$(app,h.text || '')}</strong>`}<p class="muted">${tnum(app.date(h.at || h.createdAt))} ${h.text && h.status ? `· ${$(app,h.text)}` : ''}</p></li>`).join('')}</ol></section></div>
+    <aside class="card sidebar"><h3>Ringkasan transaksi demo</h3><p>${order.serviceId ? `Jasa: ${$(app,app.db.getById('services',order.serviceId)?.title || order.title)}` : `Proyek: ${$(app,app.db.getById('projects',order.projectId)?.title || order.title)}`}</p><p>Paket: ${$(app,order.packageName || 'Kesepakatan proyek')}</p><div class="list-row"><span>Klien</span><strong>${$(app,nameOf(app,order.clientId))}</strong></div><div class="list-row"><span>Penyedia</span><strong>${$(app,nameOf(app,order.providerId))}</strong></div><div class="list-row"><span>Total</span><strong>${tnum(format(app,order.price))}</strong></div><small class="muted">Seluruh pembayaran dan pendapatan bersifat simulasi.</small></aside></div></div>`;
   app.main.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click',() => handleOrderAction(app,order,button.dataset.action,client)));
   return true;
 }
 
 function orderInput(app,title,fields,submit) {
   const root=document.getElementById('modal-root');
+  const opener=document.activeElement;
+  let closed=false;
+  const detach=()=>document.removeEventListener('keydown',onKey);
+  function close() {
+    if (closed) return;
+    closed=true; detach(); root.replaceChildren();
+    if (opener && opener.isConnected && typeof opener.focus==='function') opener.focus();
+  }
+  const onKey=event=>{
+    if (event.key==='Escape') { event.preventDefault(); close(); return; }
+    if (event.key!=='Tab') return;
+    const modal=root.querySelector('.modal');
+    if (!modal) return;
+    const items=[...modal.querySelectorAll('a[href],button,input,select,textarea')].filter(el=>!el.disabled && el.getClientRects().length);
+    if (!items.length) return;
+    const first=items[0], last=items[items.length-1], active=document.activeElement;
+    if (event.shiftKey && (active===first || !modal.contains(active))) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && (active===last || !modal.contains(active))) { event.preventDefault(); first.focus(); }
+  };
   root.innerHTML=`<div class="modal-backdrop"><div class="modal card" role="dialog" aria-modal="true" aria-labelledby="order-input-title"><h2 id="order-input-title">${$(app,title)}</h2><form id="order-input-form" class="form-grid">${fields.map(f => f.multiline ? area(f.label,f.name,$(app,f.value || ''),f.extra || 'required minlength="10"') : field(f.label,f.name,$(app,f.value || ''),f.type || 'text',f.extra || 'required')).join('')}<div class="form-actions"><button class="btn btn-outline" type="button" data-cancel>Batal</button><button class="btn btn-primary" type="submit">Simpan</button></div></form></div></div>`;
-  root.querySelector('[data-cancel]').onclick=()=>root.replaceChildren();
-  root.querySelector('.modal-backdrop').onclick=event=>{if(event.target.classList.contains('modal-backdrop'))root.replaceChildren()};
-  root.querySelector('form').onsubmit=event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const values=Object.fromEntries(new FormData(form));const result=submit(values);if(result!==false && root.querySelector('#order-input-form')===form)root.replaceChildren()};
+  document.addEventListener('keydown',onKey);
+  root.querySelector('[data-cancel]').onclick=close;
+  root.querySelector('.modal-backdrop').onclick=event=>{if(event.target.classList.contains('modal-backdrop'))close()};
+  root.querySelector('form').onsubmit=event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const values=Object.fromEntries(new FormData(form));const result=submit(values);if(result===false)return;if(root.querySelector('#order-input-form')===form)close();else detach()};
   root.querySelector('input,textarea')?.focus();
 }
 
@@ -172,6 +201,11 @@ function handleOrderAction(app,order,target,client) {
     }); return;
   }
   const extras = {};
+  const labels = {'Dibatalkan':'Batalkan pesanan ini?','Ditolak':'Tolak pesanan ini?','Selesai':'Terima hasil dan selesaikan pesanan?','Revisi Diminta':'Ajukan revisi pekerjaan?'};
+  const run = () => {
+    try { app.db.transitionOrderStatus(order.id,target,app.user.id,extras); app.toast('Status pesanan diperbarui.'); app.render(); }
+    catch (error) { app.toast(error.message || 'Perubahan status tidak diizinkan.','error'); }
+  };
   if (target === 'Revisi Diminta' || target === 'Ditolak') {
     orderInput(app,target === 'Ditolak' ? 'Alasan penolakan' : 'Permintaan revisi',[{name:'reason',label:'Penjelasan *',multiline:true}],values=>{
       if (target === 'Revisi Diminta') extras.revisions = [...(order.revisions || []),{at:today(),text:values.reason.trim()}];
@@ -185,11 +219,6 @@ function handleOrderAction(app,order,target,client) {
       confirmTransition();
     }); return;
   }
-  const labels = {'Dibatalkan':'Batalkan pesanan ini?','Ditolak':'Tolak pesanan ini?','Selesai':'Terima hasil dan selesaikan pesanan?','Revisi Diminta':'Ajukan revisi pekerjaan?'};
-  const run = () => {
-    try { app.db.transitionOrderStatus(order.id,target,app.user.id,extras); app.toast('Status pesanan diperbarui.'); app.render(); }
-    catch (error) { app.toast(error.message || 'Perubahan status tidak diizinkan.','error'); }
-  };
   function confirmTransition() { if (labels[target]) app.confirm(labels[target],run); else run(); }
   confirmTransition();
 }
@@ -198,7 +227,7 @@ function mountProjectEditor(app) {
   if (!own(app,'client')) return true;
   const editing = app.params.get('id');
   const project = editing ? app.db.getById('projects',editing) : null;
-  if (editing && (!project || project.clientId !== app.user.id || project.status !== 'open')) { app.main.innerHTML = `<div class="container section">${empty('Proyek tidak dapat diedit','Hanya proyek terbuka milikmu yang bisa diperbarui.',url('my-projects'),'Proyek saya')}</div>`; return true; }
+  if (editing && (!project || project.clientId !== app.user.id || project.status !== 'open')) { app.main.innerHTML = `<div class="container section">${heading(editing ? 'Edit proyek' : 'Terbitkan proyek')}${empty('Proyek tidak dapat diedit','Hanya proyek terbuka milikmu yang bisa diperbarui.',url('my-projects'),'Proyek saya')}</div>`; return true; }
   const draft = !editing && app.db.getCollection('drafts').find(d => d.userId === app.user.id && d.type === 'project');
   const data = project || draft?.data || {};
   const categories = ['Pemrograman & IT','Desain Grafis','Video & Animasi','Fotografi','Penulisan & Penerjemahan','Data & Analisis','Edukasi & Konsultasi','Pemasaran Digital','Audio & Musik','Bisnis & Administrasi'];
@@ -231,19 +260,19 @@ function mountMyProjects(app) {
   const projects = app.db.getCollection('projects').filter(p => p.clientId === app.user.id);
   const drafts = app.db.getCollection('drafts').filter(d => d.userId === app.user.id && d.type === 'project');
   const proposals = app.db.getCollection('proposals');
-  app.main.innerHTML = `<div class="container section">${heading('Proyek saya','Kelola proyek dan pilih proposal yang paling sesuai.',`<a class="btn btn-primary" href="${url('create-project')}">+ Terbitkan proyek</a>`)}<div class="card">${drafts.map(d => `<div class="list-row"><div><strong>Draf: ${$(app,d.data?.title || 'Proyek baru')}</strong><p class="muted">Belum diterbitkan</p></div><a href="${url('create-project')}">Lanjutkan</a></div>`).join('')}${projects.length ? projects.slice().reverse().map(p => `<div class="list-row"><div><strong>${$(app,p.title)}</strong><p class="muted">${badge($(app,p.status))} · ${proposals.filter(q => q.projectId === p.id).length} proposal · ${format(app,p.budget || p.maximumBudget)}</p></div><a href="${url('manage-project',{id:p.id})}">Kelola →</a></div>`).join('') : !drafts.length ? empty('Belum ada proyek','Terbitkan kebutuhanmu agar mahasiswa dapat mengirim proposal.',url('create-project'),'Buat proyek') : ''}</div></div>`;
+  app.main.innerHTML = `<div class="container section">${heading('Proyek saya','Kelola proyek dan pilih proposal yang paling sesuai.',`<a class="btn btn-primary" href="${url('create-project')}">+ Terbitkan proyek</a>`)}<div class="card">${drafts.map(d => `<div class="list-row"><div><strong>Draf: ${$(app,d.data?.title || 'Proyek baru')}</strong><p class="muted">Belum diterbitkan</p></div><a href="${url('create-project')}">Lanjutkan</a></div>`).join('')}${projects.length ? projects.slice().reverse().map(p => `<div class="list-row"><div><strong>${$(app,p.title)}</strong><p class="muted">${badge(app,p.status)} · ${proposals.filter(q => q.projectId === p.id).length} proposal · ${format(app,p.budget || p.maximumBudget)}</p></div><a href="${url('manage-project',{id:p.id})}">Kelola</a></div>`).join('') : !drafts.length ? empty('Belum ada proyek','Terbitkan kebutuhanmu agar mahasiswa dapat mengirim proposal.',url('create-project'),'Buat proyek') : ''}</div></div>`;
   return true;
 }
 
 function mountManageProject(app) {
   if (!own(app,'client')) return true;
   const project = app.db.getById('projects',app.params.get('id'));
-  if (!project || project.clientId !== app.user.id) { app.main.innerHTML = `<div class="container section">${empty('Proyek tidak ditemukan','Hanya proyek milikmu yang dapat dikelola.',url('my-projects'),'Proyek saya')}</div>`; return true; }
+  if (!project || project.clientId !== app.user.id) { app.main.innerHTML = `<div class="container section">${heading('Kelola proyek')}${empty('Proyek tidak ditemukan','Hanya proyek milikmu yang dapat dikelola.',url('my-projects'),'Proyek saya')}</div>`; return true; }
   const proposals = app.db.getCollection('proposals').filter(p => p.projectId === project.id);
   const accepted = proposals.find(p => p.status === 'accepted');
-  app.main.innerHTML = `<div class="container section"><a href="${url('my-projects')}">← Proyek saya</a>${heading($(app,project.title),`${$(app,project.category)} · ${badge($(app,project.status))}`,project.status === 'open' ? `<a class="btn btn-outline" href="${url('create-project',{id:project.id})}">Edit proyek</a> <button class="btn btn-outline" id="close-project">Tutup proyek</button>` : '')}
+  app.main.innerHTML = `<div class="container section"><a href="${url('my-projects')}">← Proyek saya</a>${heading($(app,project.title),`${$(app,project.category)} · ${badge(app,project.status)}`,project.status === 'open' ? `<a class="btn btn-outline" href="${url('create-project',{id:project.id})}">Edit proyek</a> <button class="btn btn-outline" id="close-project">Tutup proyek</button>` : '')}
     <div class="detail-layout"><div class="main-stack"><section class="card"><h2>Gambaran proyek</h2><p>${$(app,project.description)}</p><p class="muted">Anggaran ${format(app,project.minimumBudget || project.budget)}–${format(app,project.maximumBudget || project.budget)} · Tenggat ${app.date(project.deadline)}</p><p>Keahlian: ${(project.skills || []).map(s => `<span class="chip">${$(app,s)}</span>`).join(' ')}</p></section>
-    <section class="card"><h2>Proposal masuk (${proposals.length})</h2>${proposals.length ? proposals.map(p => `<article class="proposal-card list-row"><div><strong>${$(app,nameOf(app,p.providerId))}</strong> ${badge($(app,p.status || 'pending'))}<p>${$(app,p.message || p.coverLetter)}</p><p class="muted">Penawaran ${format(app,p.amount || p.proposedPrice)} · Estimasi ${$(app,p.delivery || p.estimatedDuration || '-')} hari</p><a href="${url('provider',{id:p.providerId})}">Lihat profil</a></div>${project.status === 'open' && p.status === 'pending' ? `<div class="status-actions"><button class="btn btn-primary" data-accept="${$(app,p.id)}">Terima</button><button class="btn btn-outline" data-reject="${$(app,p.id)}">Tolak</button></div>` : ''}</article>`).join('') : `<p class="muted">Belum ada proposal. Bagikan tautan proyek agar calon penyedia dapat menemukannya.</p>`}</section></div><aside class="card sidebar"><h3>Status penerimaan</h3>${accepted ? `<p>Proposal ${$(app,accepted.id)} diterima dari ${$(app,nameOf(app,accepted.providerId))}.</p><a href="${url('order',{id:app.db.getCollection('orders').find(o => o.projectId === project.id)?.id || ''})}">Lihat kesepakatan</a>` : '<p class="muted">Belum ada penyedia yang dipilih.</p>'}</aside></div></div>`;
+    <section class="card"><h2>Proposal masuk (${proposals.length})</h2>${proposals.length ? proposals.map(p => `<article class="proposal-card list-row"><div><strong>${$(app,nameOf(app,p.providerId))}</strong> ${badge(app,p.status || 'pending')}<p>${$(app,p.message || p.coverLetter)}</p><p class="muted">Penawaran ${format(app,p.amount || p.proposedPrice)} · Estimasi ${$(app,p.delivery || p.estimatedDuration || '-')} hari</p><a href="${url('provider',{id:p.providerId})}">Lihat profil</a></div>${project.status === 'open' && p.status === 'pending' ? `<div class="status-actions"><button class="btn btn-primary" data-accept="${$(app,p.id)}">Terima</button><button class="btn btn-outline" data-reject="${$(app,p.id)}">Tolak</button></div>` : ''}</article>`).join('') : `<p class="muted">Belum ada proposal. Bagikan tautan proyek agar calon penyedia dapat menemukannya.</p>`}</section></div><aside class="card sidebar"><h3>Status penerimaan</h3>${accepted ? `<p>Proposal ${$(app,accepted.id)} diterima dari ${$(app,nameOf(app,accepted.providerId))}.</p><a href="${url('order',{id:app.db.getCollection('orders').find(o => o.projectId === project.id)?.id || ''})}">Lihat kesepakatan</a>` : '<p class="muted">Belum ada penyedia yang dipilih.</p>'}</aside></div></div>`;
   app.main.querySelector('#close-project')?.addEventListener('click',() => app.confirm('Tutup proyek ini? Penyedia tidak dapat lagi mengajukan proposal.',() => { app.db.updateRecord('projects',project.id,{status:'closed',updatedAt:today()}); app.toast('Proyek ditutup.'); app.render(); }));
   app.main.querySelectorAll('[data-reject]').forEach(button => button.addEventListener('click',() => app.confirm('Tolak proposal ini?',() => { const p = app.db.getById('proposals',button.dataset.reject); if (!p || p.status !== 'pending') return; app.db.updateRecord('proposals',p.id,{status:'rejected',updatedAt:today()}); app.db.createNotification(p.providerId,`Proposal untuk ${project.title} ditolak`,url('my-proposals')); app.toast('Proposal ditolak.'); app.render(); })));
   app.main.querySelectorAll('[data-accept]').forEach(button => button.addEventListener('click',() => app.confirm('Terima proposal ini dan buat kesepakatan kerja simulasi?',() => {
@@ -261,9 +290,9 @@ function mountManageProject(app) {
 function mountSubmitProposal(app) {
   if (!own(app,'provider')) return true;
   const project = app.db.getById('projects',app.params.get('id'));
-  if (!project || project.status !== 'open' || project.clientId === app.user.id) { app.main.innerHTML = `<div class="container section">${empty('Proyek tidak tersedia','Lihat proyek yang masih menerima proposal.',url('projects'),'Cari proyek')}</div>`; return true; }
-  if (app.db.getCollection('proposals').some(p => p.projectId === project.id && p.providerId === app.user.id)) { app.main.innerHTML = `<div class="container section">${empty('Proposal sudah dikirim','Kamu hanya dapat mengirim satu proposal untuk setiap proyek.',url('my-proposals'),'Lihat proposal saya')}</div>`; return true; }
-  app.main.innerHTML = `<div class="container section">${heading('Kirim proposal',$(app,project.title))}<div class="detail-layout"><form class="card form-grid" id="proposal-form">${field('Penawaran harga (Rp) *','amount',$(app,project.budget || project.maximumBudget || ''),'number','required min="50000" step="1000"')}${field('Estimasi pengerjaan (hari) *','delivery','','number','required min="1" max="365"')}${area('Surat pengantar *','message','','required minlength="40" maxlength="2000"')}${field('Tautan portofolio (opsional)','portfolioLink','','url','placeholder="https://..."')}${(project.screeningQuestions || []).map((q,i) => area(`Pertanyaan: ${$(app,q)}`,`answer${i}`,'','required')).join('')}<div class="form-actions"><a class="btn btn-outline" href="${url('project',{id:project.id})}">Kembali</a><button class="btn btn-primary" type="submit">Kirim proposal</button></div></form><aside class="card sidebar"><h3>Ringkasan proyek</h3><p>${$(app,project.description)}</p><p>Anggaran: ${format(app,project.minimumBudget || project.budget)}–${format(app,project.maximumBudget || project.budget)}</p><p class="muted">Klien akan melihat profil dan penawaranmu.</p></aside></div></div>`;
+  if (!project || project.status !== 'open' || project.clientId === app.user.id) { app.main.innerHTML = `<div class="container section">${heading('Kirim proposal')}${empty('Proyek tidak tersedia','Lihat proyek yang masih menerima proposal.',url('projects'),'Cari proyek')}</div>`; return true; }
+  if (app.db.getCollection('proposals').some(p => p.projectId === project.id && p.providerId === app.user.id)) { app.main.innerHTML = `<div class="container section">${heading('Kirim proposal')}${empty('Proposal sudah dikirim','Kamu hanya dapat mengirim satu proposal untuk setiap proyek.',url('my-proposals'),'Lihat proposal saya')}</div>`; return true; }
+  app.main.innerHTML = `<div class="container section">${heading('Kirim proposal',$(app,project.title))}<div class="detail-layout"><form class="card form-grid" id="proposal-form">${field('Penawaran harga (Rp) *','amount',$(app,project.budget || project.maximumBudget || ''),'number','required min="50000" step="1000"')}${field('Estimasi pengerjaan (hari) *','delivery','','number','required min="1" max="365"')}${area('Surat pengantar *','message','','required minlength="40" maxlength="2000"')}${field('Tautan portofolio (opsional)','portfolioLink','','url','placeholder="https://..."')}${(project.screeningQuestions || []).map((q,i) => area(`Pertanyaan: ${$(app,q)}`,`answer${i}`,'','required')).join('')}<div class="form-actions"><a class="btn btn-outline" href="${url('project',{id:project.id})}">Kembali</a><button class="btn btn-primary" type="submit">Kirim proposal</button></div></form><aside class="card sidebar"><h2>Ringkasan proyek</h2><p>${$(app,project.description)}</p><p>Anggaran: ${format(app,project.minimumBudget || project.budget)}–${format(app,project.maximumBudget || project.budget)}</p><p class="muted">Klien akan melihat profil dan penawaranmu.</p></aside></div></div>`;
   app.main.querySelector('#proposal-form').addEventListener('submit',event => {
     event.preventDefault(); const form = event.currentTarget; if (!form.reportValidity()) return;
     const current = app.db.getById('projects',project.id);
@@ -277,7 +306,7 @@ function mountSubmitProposal(app) {
 function mountMyProposals(app) {
   if (!own(app,'provider')) return true;
   const proposals = app.db.getCollection('proposals').filter(p => p.providerId === app.user.id);
-  app.main.innerHTML = `<div class="container section">${heading('Proposal saya','Pantau keputusan klien dan lanjutkan pekerjaan yang diterima.',`<a class="btn btn-primary" href="${url('projects')}">Cari proyek</a>`)}<div class="card">${proposals.length ? proposals.slice().reverse().map(p => `<div class="list-row"><div><strong>${$(app,app.db.getById('projects',p.projectId)?.title || 'Proyek')}</strong><p class="muted">${badge($(app,p.status))} · ${format(app,p.amount || p.proposedPrice)} · ${app.date(p.createdAt)}</p><p>${$(app,p.message || p.coverLetter)}</p></div><div><a href="${url('project',{id:p.projectId})}">Lihat proyek</a>${p.status === 'accepted' ? ` · <a href="${url('order',{id:app.db.getCollection('orders').find(o => o.proposalId === p.id)?.id || ''})}">Buka pesanan</a>` : ''}</div></div>`).join('') : empty('Belum mengirim proposal','Jelajahi proyek yang sesuai dengan keahlianmu.',url('projects'),'Cari proyek')}</div></div>`;
+  app.main.innerHTML = `<div class="container section">${heading('Proposal saya','Pantau keputusan klien dan lanjutkan pekerjaan yang diterima.',`<a class="btn btn-primary" href="${url('projects')}">Cari proyek</a>`)}<div class="card">${proposals.length ? proposals.slice().reverse().map(p => `<div class="list-row"><div><strong>${$(app,app.db.getById('projects',p.projectId)?.title || 'Proyek')}</strong><p class="muted">${badge(app,p.status)} · ${format(app,p.amount || p.proposedPrice)} · ${app.date(p.createdAt)}</p><p>${$(app,p.message || p.coverLetter)}</p></div><div><a href="${url('project',{id:p.projectId})}">Lihat proyek</a>${p.status === 'accepted' ? ` · <a href="${url('order',{id:app.db.getCollection('orders').find(o => o.proposalId === p.id)?.id || ''})}">Buka pesanan</a>` : ''}</div></div>`).join('') : empty('Belum mengirim proposal','Jelajahi proyek yang sesuai dengan keahlianmu.',url('projects'),'Cari proyek')}</div></div>`;
   return true;
 }
 
@@ -285,11 +314,11 @@ function mountMyServices(app) {
   if (!own(app,'provider')) return true;
   const services = app.db.getCollection('services').filter(s => s.providerId === app.user.id);
   const drafts = app.db.getCollection('drafts').filter(d => d.userId === app.user.id && d.type === 'service');
-  app.main.innerHTML = `<div class="container section">${heading('Jasa saya','Kelola paket dan status agar klien melihat penawaran terbaru.',`<a class="btn btn-primary" href="${url('create-service')}">+ Buat jasa</a>`)}<div class="card">${drafts.map(d => `<div class="list-row"><div><strong>Draf: ${$(app,d.data?.title || 'Jasa baru')}</strong><p class="muted">Belum tampil di marketplace.</p></div><a href="${url('create-service')}">Lanjutkan</a></div>`).join('')}${services.length ? services.slice().reverse().map(s => `<div class="list-row"><div><strong>${$(app,s.title)}</strong><p class="muted">${badge($(app,s.status))} · mulai ${format(app,s.price || s.packages?.[0]?.price)} · ${$(app,s.category)}</p></div><div class="status-actions"><a href="${url('service',{id:s.id})}">Pratinjau</a><a href="${url('edit-service',{id:s.id})}">Edit</a>${s.status !== 'archived' ? `<button class="btn btn-outline" data-status="${s.status === 'active' ? 'paused' : 'active'}" data-id="${$(app,s.id)}">${s.status === 'active' ? 'Jeda' : 'Aktifkan'}</button><button class="btn btn-outline" data-status="archived" data-id="${$(app,s.id)}">Arsipkan</button>` : ''}</div></div>`).join('') : !drafts.length ? empty('Belum ada jasa','Buat penawaran pertamamu untuk mulai menerima pesanan.',url('create-service'),'Buat jasa') : ''}</div></div>`;
+  app.main.innerHTML = `<div class="container section">${heading('Jasa saya','Kelola paket dan status agar klien melihat penawaran terbaru.',`<a class="btn btn-primary" href="${url('create-service')}">+ Buat jasa</a>`)}<div class="card">${drafts.map(d => `<div class="list-row"><div><strong>Draf: ${$(app,d.data?.title || 'Jasa baru')}</strong><p class="muted">Belum tampil di marketplace.</p></div><a href="${url('create-service')}">Lanjutkan</a></div>`).join('')}${services.length ? services.slice().reverse().map(s => `<div class="list-row"><div><strong>${$(app,s.title)}</strong><p class="muted">${badge(app,s.status)} · mulai ${format(app,s.price || s.packages?.[0]?.price)} · ${$(app,s.category)}</p></div><div class="status-actions"><a href="${url('service',{id:s.id})}">Pratinjau</a><a href="${url('edit-service',{id:s.id})}">Edit</a>${s.status !== 'archived' ? `<button class="btn btn-outline" data-status="${s.status === 'active' ? 'paused' : 'active'}" data-id="${$(app,s.id)}">${s.status === 'active' ? 'Jeda' : 'Aktifkan'}</button><button class="btn btn-outline" data-status="archived" data-id="${$(app,s.id)}">Arsipkan</button>` : ''}</div></div>`).join('') : !drafts.length ? empty('Belum ada jasa','Buat penawaran pertamamu untuk mulai menerima pesanan.',url('create-service'),'Buat jasa') : ''}</div></div>`;
   app.main.querySelectorAll('[data-status]').forEach(button => button.addEventListener('click',() => {
     const service = app.db.getById('services',button.dataset.id), status = button.dataset.status;
     if (!service || service.providerId !== app.user.id || service.status === 'archived') return;
-    const run = () => { app.db.updateRecord('services',service.id,{status,updatedAt:today()}); app.toast(`Status jasa berubah menjadi ${status}.`); app.render(); };
+    const run = () => { app.db.updateRecord('services',service.id,{status,updatedAt:today()}); app.toast({active:'Jasa diaktifkan.',paused:'Jasa dijeda.',archived:'Jasa diarsipkan.'}[status] || `Status jasa berubah menjadi ${status}.`); app.render(); };
     if (status === 'archived') app.confirm('Arsipkan jasa ini? Klien tidak bisa lagi memesan jasa tersebut.',run); else run();
   }));
   return true;
@@ -299,7 +328,7 @@ function mountServiceEditor(app) {
   if (!own(app,'provider')) return true;
   const editing = app.params.get('id');
   const existing = editing ? app.db.getById('services',editing) : null;
-  if (editing && (!existing || existing.providerId !== app.user.id || existing.status === 'archived')) { app.main.innerHTML = `<div class="container section">${empty('Jasa tidak dapat diedit','Jasa tidak ditemukan atau telah diarsipkan.',url('my-services'),'Jasa saya')}</div>`; return true; }
+  if (editing && (!existing || existing.providerId !== app.user.id || existing.status === 'archived')) { app.main.innerHTML = `<div class="container section">${heading(editing ? 'Edit jasa' : 'Buat jasa baru')}${empty('Jasa tidak dapat diedit','Jasa tidak ditemukan atau telah diarsipkan.',url('my-services'),'Jasa saya')}</div>`; return true; }
   const draft = !editing && app.db.getCollection('drafts').find(d => d.userId === app.user.id && d.type === 'service');
   const data = structuredClone(existing || draft?.data || {});
   data.packages = data.packages?.length ? data.packages : [{name:'Basic',price:100000,delivery:3,revisions:1,features:['Hasil sesuai brief']},{name:'Standard',price:250000,delivery:5,revisions:2,features:['Hasil sesuai brief','Satu alternatif']},{name:'Premium',price:450000,delivery:7,revisions:3,features:['Hasil sesuai brief','Dua alternatif','File sumber']}];
@@ -363,7 +392,7 @@ function mountEarnings(app) {
 function mountPortfolio(app) {
   if (!own(app,'provider')) return true;
   const projects = app.user.portfolio || [];
-  app.main.innerHTML = `<div class="container section">${heading('Portofolio saya','Tampilkan hasil karya yang relevan dengan layananmu.')}<form id="portfolio-form" class="card form-grid"><h2>Tambahkan karya</h2>${field('Judul karya *','title','','text','required minlength="4"')}${area('Deskripsi *','description','','required minlength="10"')}${field('Tautan karya (opsional)','link','','url','placeholder="https://..."')}<button class="btn btn-primary" type="submit">Simpan karya</button></form><div class="grid">${projects.map((p,i) => `<article class="card"><h3>${$(app,p.title)}</h3><p>${$(app,p.description)}</p>${p.link ? `<a href="${$(app,p.link)}" target="_blank" rel="noopener noreferrer">Lihat karya ↗</a>` : ''}<button class="btn btn-outline" data-remove="${i}">Hapus</button></article>`).join('')}</div></div>`;
+  app.main.innerHTML = `<div class="container section">${heading('Portofolio saya','Tampilkan hasil karya yang relevan dengan layananmu.')}<form id="portfolio-form" class="card form-grid"><h2>Tambahkan karya</h2>${field('Judul karya *','title','','text','required minlength="4"')}${area('Deskripsi *','description','','required minlength="10"')}${field('Tautan karya (opsional)','link','','url','placeholder="https://..."')}<button class="btn btn-primary" type="submit">Simpan karya</button></form><div class="grid">${projects.map((p,i) => `<article class="card"><h3>${$(app,p.title)}</h3><p>${$(app,p.description)}</p>${p.link ? `<a href="${$(app,p.link)}" target="_blank" rel="noopener noreferrer">Lihat karya</a>` : ''}<button class="btn btn-outline" data-remove="${i}">Hapus</button></article>`).join('')}</div></div>`;
   app.main.querySelector('#portfolio-form').addEventListener('submit',event => { event.preventDefault(); const form=event.currentTarget; if (!form.reportValidity()) return; app.db.updateRecord('users',app.user.id,{portfolio:[...projects,{title:raw(form,'title'),description:raw(form,'description'),link:raw(form,'link')}]}); app.toast('Karya ditambahkan.'); app.render(); });
   app.main.querySelectorAll('[data-remove]').forEach(button => button.addEventListener('click',() => app.confirm('Hapus karya portofolio ini?',() => { const next=projects.filter((_,i) => i !== Number(button.dataset.remove)); app.db.updateRecord('users',app.user.id,{portfolio:next}); app.toast('Karya dihapus.'); app.render(); })));
   return true;
