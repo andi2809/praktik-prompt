@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox spacing="16.0" fx:controller="com.kerjainaja.controller.SavedController"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <VBox spacing="6.0">
+        <Label styleClass="ka-eyebrow" text="KOLEKSI PRIBADI"/>
+        <Label styleClass="ka-h1" text="Item Tersimpan"/>
+        <Label maxWidth="640.0" styleClass="ka-subtitle" text="Jasa dan proyek favorit yang kamu simpan untuk dikunjungi lagi." wrapText="true"/>
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="ka-tab-bar">
+        <Button fx:id="servicesTabBtn" onAction="#handleServicesTab" styleClass="ka-chip-btn, active" text="Jasa">
+            <graphic><FontIcon iconLiteral="fth-layers" iconSize="14"/></graphic>
+        </Button>
+        <Button fx:id="projectsTabBtn" onAction="#handleProjectsTab" styleClass="ka-chip-btn" text="Proyek">
+            <graphic><FontIcon iconLiteral="fth-folder" iconSize="14"/></graphic>
+        </Button>
+    </HBox>
+
+    <FlowPane fx:id="savedGrid" hgap="18.0" vgap="18.0" prefWrapLength="1040.0" styleClass="ka-flow"/>
+
+    <VBox fx:id="emptyBox" managed="false" spacing="10.0" styleClass="ka-empty" visible="false">
+        <FontIcon iconLiteral="fth-bookmark" iconSize="28" styleClass="ka-muted"/>
+        <Label fx:id="emptyTitle" styleClass="ka-empty-title" text="Belum ada item tersimpan"/>
+        <Label fx:id="emptyText" maxWidth="440.0" styleClass="ka-empty-text" text="Simpan jasa atau proyek favoritmu agar mudah ditemukan kembali." wrapText="true"/>
+        <Button fx:id="browseBtn" onAction="#handleBrowse" styleClass="ka-btn, ka-btn-outline" text="Jelajahi Jasa"/>
+    </VBox>
+</VBox>

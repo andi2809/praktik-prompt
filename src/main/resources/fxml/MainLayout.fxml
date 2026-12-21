@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<StackPane fx:id="rootStack" prefHeight="900.0" prefWidth="1440.0" styleClass="ka-shell"
+           fx:controller="com.kerjainaja.controller.MainController" xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1">
+    <BorderPane>
+        <top>
+            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="ka-topbar">
+                <Button fx:id="brandBtn" onAction="#handleBrand" styleClass="ka-brand">
+                    <graphic>
+                        <HBox alignment="CENTER_LEFT" spacing="9.0">
+                            <StackPane prefHeight="32.0" prefWidth="32.0" styleClass="ka-brand-mark">
+                                <Label styleClass="ka-brand-mark-text" text="K"/>
+                            </StackPane>
+                            <HBox spacing="0.0">
+                                <Label styleClass="ka-brand-text" text="Kerjain"/>
+                                <Label styleClass="ka-brand-accent, ka-brand-text" text="Aja"/>
+                            </HBox>
+                        </HBox>
+                    </graphic>
+                </Button>
+
+                <HBox alignment="CENTER_LEFT" spacing="3.0">
+                    <Button fx:id="navCatalog" onAction="#handleNavCatalog" styleClass="ka-nav-btn" text="Jelajah">
+                        <graphic><FontIcon iconLiteral="fth-search" iconSize="15"/></graphic>
+                    </Button>
+                    <Button fx:id="navProjects" onAction="#handleNavProjects" styleClass="ka-nav-btn" text="Proyek">
+                        <graphic><FontIcon iconLiteral="fth-folder" iconSize="15"/></graphic>
+                    </Button>
+                    <Button fx:id="navOrders" onAction="#handleNavOrders" styleClass="ka-nav-btn" text="Pesanan">
+                        <graphic><FontIcon iconLiteral="fth-shopping-bag" iconSize="15"/></graphic>
+                    </Button>
+                    <Button fx:id="navServices" onAction="#handleNavServices" styleClass="ka-nav-btn" text="Layanan Saya">
+                        <graphic><FontIcon iconLiteral="fth-layers" iconSize="15"/></graphic>
+                    </Button>
+                    <Button fx:id="navMessages" onAction="#handleNavMessages" styleClass="ka-nav-btn" text="Pesan">
+                        <graphic><FontIcon iconLiteral="fth-message-circle" iconSize="15"/></graphic>
+                    </Button>
+                    <Button fx:id="navSaved" onAction="#handleNavSaved" styleClass="ka-nav-btn" text="Tersimpan">
+                        <graphic><FontIcon iconLiteral="fth-bookmark" iconSize="15"/></graphic>
+                    </Button>
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <StackPane prefWidth="250.0" styleClass="ka-search">
+                    <HBox alignment="CENTER_LEFT" spacing="7.0">
+                        <FontIcon iconLiteral="fth-search" iconSize="15" styleClass="ka-secondary"/>
+                        <TextField fx:id="searchField" onAction="#handleSearch" promptText="Cari jasa…"
+                                   styleClass="ka-search-field" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </StackPane>
+
+                <Button fx:id="notifBtn" onAction="#handleNavNotifications" styleClass="ka-icon-btn">
+                    <graphic>
+                        <HBox alignment="CENTER_LEFT" spacing="4.0">
+                            <FontIcon iconLiteral="fth-bell" iconSize="18"/>
+                            <Label fx:id="notifBadge" styleClass="ka-cart-badge" text="0"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="cartBtn" onAction="#handleOpenCart" styleClass="ka-cart-btn">
+                    <graphic>
+                        <HBox alignment="CENTER_LEFT" spacing="7.0">
+                            <FontIcon iconLiteral="fth-shopping-cart" iconSize="17"/>
+                            <Label fx:id="cartCountLabel" styleClass="ka-cart-badge" text="0"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="loginBtn" onAction="#handleLogin" styleClass="ka-btn, ka-btn-primary" text="Masuk"/>
+                <Button fx:id="registerBtn" onAction="#handleRegister" styleClass="ka-btn, ka-btn-outline" text="Daftar"/>
+
+                <MenuButton fx:id="userMenu" contentDisplay="TEXT_ONLY" styleClass="ka-avatar" text="?" visible="false" managed="false"/>
+            </HBox>
+        </top>
+        <center>
+            <ScrollPane fx:id="contentScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="ka-scroll">
+                <VBox fx:id="contentHost" spacing="24.0" styleClass="ka-page"/>
+            </ScrollPane>
+        </center>
+    </BorderPane>
+
+    <StackPane fx:id="cartOverlay" managed="false" visible="false">
+        <Region fx:id="cartScrim" onMouseClicked="#handleCloseCart" styleClass="ka-scrim"/>
+        <fx:include fx:id="cartPanel" source="CartPanel.fxml"/>
+    </StackPane>
+
+    <StackPane fx:id="toastHost" alignment="BOTTOM_RIGHT" mouseTransparent="true" pickOnBounds="false"
+               styleClass="ka-toast-host" StackPane.alignment="BOTTOM_RIGHT"/>
+</StackPane>

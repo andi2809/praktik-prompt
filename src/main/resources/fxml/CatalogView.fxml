@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox spacing="20.0" fx:controller="com.kerjainaja.controller.CatalogController"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <HBox alignment="CENTER_LEFT" spacing="24.0" styleClass="ka-hero">
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+            <Label styleClass="ka-hero-eyebrow" text="MARKETPLACE JASA TALENTA MAHASISWA"/>
+            <Label maxWidth="620.0" styleClass="ka-hero-title" text="Talenta mahasiswa, solusi untuk setiap kebutuhan." wrapText="true"/>
+            <Label maxWidth="600.0" styleClass="ka-hero-sub" text="Temukan jasa terverifikasi dari mahasiswa berbakat, dari desain dan pemrograman hingga penulisan dan analisis data." wrapText="true"/>
+            <HBox spacing="30.0">
+                <VBox spacing="2.0">
+                    <Label fx:id="activeCountLabel" styleClass="ka-hero-stat-value" text="0"/>
+                    <Label styleClass="ka-hero-stat-label" text="Jasa aktif"/>
+                </VBox>
+                <VBox spacing="2.0">
+                    <Label fx:id="providerCountLabel" styleClass="ka-hero-stat-value" text="0"/>
+                    <Label styleClass="ka-hero-stat-label" text="Penyedia talenta"/>
+                </VBox>
+                <VBox spacing="2.0">
+                    <Label fx:id="categoryCountLabel" styleClass="ka-hero-stat-value" text="10"/>
+                    <Label styleClass="ka-hero-stat-label" text="Kategori keahlian"/>
+                </VBox>
+            </HBox>
+        </VBox>
+        <ImageView fx:id="heroImage" fitHeight="176.0" preserveRatio="true"/>
+    </HBox>
+
+    <VBox spacing="4.0">
+        <Label styleClass="ka-h2" text="Jelajahi Jasa"/>
+        <Label styleClass="ka-muted" text="Saring berdasarkan kategori dan urutan, atau cari langsung dari bilah pencarian di atas." wrapText="true"/>
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="ka-toolbar">
+        <ComboBox fx:id="categoryFilter" prefWidth="230.0" styleClass="ka-combo"/>
+        <ComboBox fx:id="sortFilter" prefWidth="180.0" styleClass="ka-combo"/>
+        <Button fx:id="resetFilterBtn" onAction="#handleResetFilter" styleClass="ka-btn, ka-btn-ghost, ka-btn-sm" text="Reset filter">
+            <graphic><FontIcon iconLiteral="fth-rotate-ccw" iconSize="14"/></graphic>
+        </Button>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="resultCountLabel" styleClass="ka-muted"/>
+    </HBox>
+
+    <FlowPane fx:id="productGrid" hgap="18.0" vgap="18.0" prefWrapLength="1040.0" styleClass="ka-flow"/>
+
+    <VBox fx:id="emptyBox" managed="false" spacing="10.0" styleClass="ka-empty" visible="false">
+        <FontIcon iconLiteral="fth-search" iconSize="28" styleClass="ka-muted"/>
+        <Label styleClass="ka-empty-title" text="Tidak ada jasa ditemukan"/>
+        <Label fx:id="emptyHintLabel" maxWidth="460.0" styleClass="ka-empty-text" text="Coba kata kunci lain atau longgarkan filter kategori." wrapText="true"/>
+        <Button onAction="#handleResetFilter" styleClass="ka-btn, ka-btn-outline" text="Reset filter"/>
+    </VBox>
+</VBox>

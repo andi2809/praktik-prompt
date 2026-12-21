@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox fx:id="root" spacing="16.0" styleClass="ka-projects-view"
+      fx:controller="com.kerjainaja.controller.ProjectsController" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1">
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+            <Label styleClass="ka-eyebrow" text="PROYEK &amp; PROPOSAL"/>
+            <Label styleClass="ka-h1" text="Proyek Mahasiswa"/>
+            <Label styleClass="ka-subtitle" wrapText="true"
+                   text="Temukan proyek mahasiswa, kirim proposal, atau kelola proyek dan proposalmu."/>
+        </VBox>
+        <Button fx:id="createProjectBtn" managed="false" onAction="#handleCreateProject"
+                styleClass="ka-btn, ka-btn-primary" text="Terbitkan Proyek" visible="false">
+            <graphic>
+                <FontIcon iconLiteral="fth-plus" iconSize="15"/>
+            </graphic>
+        </Button>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="ka-toolbar">
+        <TextField fx:id="searchField" prefWidth="280.0" promptText="Cari proyek..." styleClass="ka-field"/>
+        <ComboBox fx:id="categoryFilter" prefWidth="220.0" styleClass="ka-combo"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="ka-tab-bar">
+            <Button fx:id="browseTabBtn" onAction="#showBrowseTab" styleClass="ka-chip-btn, active"
+                    text="Jelajahi Proyek"/>
+            <Button fx:id="myProjectsTabBtn" managed="false" onAction="#showMyProjectsTab" styleClass="ka-chip-btn"
+                    text="Proyek Saya" visible="false"/>
+            <Button fx:id="myProposalsTabBtn" managed="false" onAction="#showMyProposalsTab" styleClass="ka-chip-btn"
+                    text="Proposal Saya" visible="false"/>
+        </HBox>
+    </HBox>
+
+    <VBox fx:id="contentBox" spacing="12.0"/>
+</VBox>

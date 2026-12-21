@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox spacing="16.0" fx:controller="com.kerjainaja.controller.SettingsController"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <VBox spacing="4.0">
+        <Label styleClass="ka-eyebrow" text="AKUN"/>
+        <Label styleClass="ka-h1" text="Pengaturan Akun"/>
+        <Label styleClass="ka-muted" text="Perbarui profil, portofolio, dan kelola data demonstrasi." wrapText="true"/>
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="ka-card, ka-profile-header">
+        <StackPane styleClass="ka-avatar, ka-avatar-lg">
+            <Label fx:id="accountAvatarLabel" style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: -forest;" text="?"/>
+        </StackPane>
+        <VBox spacing="3.0">
+            <Label fx:id="accountNameLabel" styleClass="ka-h3"/>
+            <Label fx:id="accountEmailLabel" styleClass="ka-muted"/>
+            <Label fx:id="accountRoleLabel" styleClass="ka-badge"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="12.0" styleClass="ka-card">
+        <Label styleClass="ka-h2" text="Profil"/>
+
+        <HBox spacing="12.0">
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                <Label styleClass="ka-field-label" text="Nama lengkap"/>
+                <TextField fx:id="nameField" maxWidth="Infinity" styleClass="ka-field"/>
+            </VBox>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                <Label styleClass="ka-field-label" text="Email"/>
+                <TextField fx:id="emailField" maxWidth="Infinity" styleClass="ka-field"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="12.0">
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                <Label styleClass="ka-field-label" text="Lokasi"/>
+                <TextField fx:id="locationField" maxWidth="Infinity" styleClass="ka-field"/>
+            </VBox>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                <Label styleClass="ka-field-label" text="Universitas"/>
+                <TextField fx:id="universityField" maxWidth="Infinity" styleClass="ka-field"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="12.0">
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                <Label styleClass="ka-field-label" text="Gelar / keahlian profesional"/>
+                <TextField fx:id="professionalTitleField" maxWidth="Infinity" styleClass="ka-field"/>
+            </VBox>
+            <VBox fx:id="providerSkillsBox" spacing="5.0" HBox.hgrow="ALWAYS">
+                <Label styleClass="ka-field-label" text="Keahlian (pisahkan dengan koma)"/>
+                <TextField fx:id="skillsField" maxWidth="Infinity" styleClass="ka-field"/>
+            </VBox>
+        </HBox>
+
+        <VBox fx:id="clientInterestsBox" spacing="5.0">
+            <Label styleClass="ka-field-label" text="Minat kategori (pisahkan dengan koma)"/>
+            <TextField fx:id="interestsField" maxWidth="Infinity" styleClass="ka-field"/>
+        </VBox>
+
+        <VBox spacing="5.0">
+            <Label styleClass="ka-field-label" text="Biografi singkat"/>
+            <TextArea fx:id="bioArea" maxWidth="Infinity" prefRowCount="4" styleClass="ka-field, ka-textarea" wrapText="true"/>
+        </VBox>
+
+        <Label fx:id="profileErrorLabel" managed="false" styleClass="ka-error" visible="false" wrapText="true"/>
+
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <Button fx:id="saveProfileBtn" onAction="#handleSaveProfile" styleClass="ka-btn, ka-btn-primary" text="Simpan Profil">
+                <graphic><FontIcon iconLiteral="fth-save" iconSize="15"/></graphic>
+            </Button>
+        </HBox>
+    </VBox>
+
+    <VBox fx:id="portfolioSection" managed="false" spacing="12.0" styleClass="ka-card" visible="false">
+        <VBox spacing="3.0">
+            <Label styleClass="ka-h2" text="Portofolio"/>
+            <Label styleClass="ka-muted" text="Tampilkan karya terbaikmu. Karya akan muncul di profil penyedia." wrapText="true"/>
+        </VBox>
+
+        <VBox fx:id="portfolioList" spacing="8.0"/>
+
+        <Region prefHeight="1.0" styleClass="ka-divider"/>
+
+        <Label styleClass="ka-h3" text="Tambah Karya"/>
+
+        <VBox spacing="5.0">
+            <Label styleClass="ka-field-label" text="Judul karya"/>
+            <TextField fx:id="portfolioTitleField" maxWidth="Infinity" promptText="Contoh: Redesain Landing Page Kampus" styleClass="ka-field"/>
+        </VBox>
+
+        <VBox spacing="5.0">
+            <Label styleClass="ka-field-label" text="Deskripsi singkat"/>
+            <TextArea fx:id="portfolioDescriptionField" maxWidth="Infinity" prefRowCount="3" promptText="Ceritakan peran, proses, dan hasil karya (min. 10 karakter)" styleClass="ka-field, ka-textarea" wrapText="true"/>
+        </VBox>
+
+        <VBox spacing="5.0">
+            <Label styleClass="ka-field-label" text="Tautan karya (opsional)"/>
+            <TextField fx:id="portfolioLinkField" maxWidth="Infinity" promptText="https://..." styleClass="ka-field"/>
+        </VBox>
+
+        <Label fx:id="portfolioErrorLabel" managed="false" styleClass="ka-error" visible="false" wrapText="true"/>
+
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <Button onAction="#handleAddPortfolio" styleClass="ka-btn, ka-btn-outline" text="Tambah Karya">
+                <graphic><FontIcon iconLiteral="fth-plus" iconSize="15"/></graphic>
+            </Button>
+        </HBox>
+    </VBox>
+
+    <VBox spacing="12.0" styleClass="ka-card">
+        <VBox spacing="3.0">
+            <Label styleClass="ka-h2" text="Data Demonstrasi"/>
+            <Label styleClass="ka-muted" text="Semua data tersimpan secara lokal di perangkat ini untuk keperluan demo. Reset mengembalikan data awal dan mengeluarkan akun aktif." wrapText="true"/>
+        </VBox>
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <Button onAction="#handleResetDemo" styleClass="ka-btn, ka-btn-danger" text="Reset Data Demo">
+                <graphic><FontIcon iconLiteral="fth-refresh-cw" iconSize="15"/></graphic>
+            </Button>
+            <Button onAction="#handleLogout" styleClass="ka-btn, ka-btn-outline" text="Keluar">
+                <graphic><FontIcon iconLiteral="fth-log-out" iconSize="15"/></graphic>
+            </Button>
+        </HBox>
+    </VBox>
+</VBox>

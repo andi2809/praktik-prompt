@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox fx:id="cartRoot" prefWidth="390.0" spacing="14.0" styleClass="ka-cart-panel"
+      fx:controller="com.kerjainaja.controller.CartPanelController" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1">
+    <HBox alignment="CENTER_LEFT" styleClass="ka-cart-header">
+        <VBox spacing="2.0">
+            <Label styleClass="ka-eyebrow" text="KERANJANG"/>
+            <Label styleClass="ka-h2" text="Pilihan Jasamu"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#handleClose" styleClass="ka-icon-btn">
+            <graphic><FontIcon iconLiteral="fth-x" iconSize="18"/></graphic>
+        </Button>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="ka-scroll" VBox.vgrow="ALWAYS">
+        <VBox fx:id="cartItems" spacing="10.0" styleClass="ka-cart-list">
+            <Label fx:id="emptyLabel" styleClass="ka-muted" text="Keranjang masih kosong. Tambahkan jasa dari katalog." wrapText="true"/>
+        </VBox>
+    </ScrollPane>
+
+    <VBox spacing="10.0" styleClass="ka-cart-footer">
+        <HBox alignment="CENTER_LEFT" styleClass="ka-summary-row">
+            <Label styleClass="ka-muted" text="Subtotal"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="subtotalLabel" styleClass="ka-summary-total" text="Rp0"/>
+        </HBox>
+        <Label styleClass="ka-muted" text="Pembayaran disimulasikan. Tidak ada transaksi nyata." wrapText="true"/>
+        <Button fx:id="checkoutBtn" maxWidth="Infinity" onAction="#handleCheckout" styleClass="ka-btn, ka-btn-primary" text="Lanjut ke Checkout"/>
+    </VBox>
+</VBox>

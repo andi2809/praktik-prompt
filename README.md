@@ -1,58 +1,75 @@
-# KerjainAja
+# KerjainAja Desktop
 
-Marketplace jasa dan proyek freelance mahasiswa berbasis front-end. Klien dapat menemukan jasa, memesan, menerbitkan proyek, menerima proposal, memantau pekerjaan, meminta revisi, dan memberi ulasan. Penyedia jasa dapat memublikasikan layanan, mengirim proposal, mengelola pesanan, menambahkan portofolio, serta berkirim pesan. Seluruh orang dan transaksi dalam aplikasi adalah data fiktif untuk demonstrasi.
+Marketplace jasa dan proyek freelance mahasiswa berbasis **JavaFX 21**. Aplikasi desktop modern ini mempertahankan alur inti KerjainAja: klien mencari jasa, memesan, menerbitkan proyek, memantau pesanan, meminta revisi, dan memberi ulasan; penyedia memublikasikan layanan, mengirim proposal, memproses pesanan, dan berkirim pesan.
+
+Seluruh data bersifat fiktif/demo dan disimpan di memori aplikasi.
+
+## Fitur Utama
+
+- Login akun demo, registrasi, onboarding, edit profil, portofolio penyedia, reset data demo.
+- Katalog jasa dengan pencarian, filter kategori, sortir, kartu produk, simpan, dan detail paket + ulasan.
+- Keranjang slide-over, checkout multi-item, dan pembayaran simulasi.
+- Siklus pesanan lengkap: terima/tolak/batalkan, mulai pengerjaan, progres, kirim hasil, revisi, selesai, ulasan.
+- Proyek & proposal: buat proyek, kirim proposal, terima/tolak proposal (otomatis membuat pesanan).
+- Kelola layanan penyedia: buat, edit, jeda/aktifkan, arsipkan.
+- Dashboard klien/penyedia dengan metrik, pesanan terbaru, dan ringkasan pendapatan.
+- Pesan, notifikasi, item tersimpan, dan pengaturan akun.
+
+## Tech Stack
+
+| Komponen | Versi / Fungsi |
+| --- | --- |
+| Java | 21 |
+| JavaFX | 21.0.13.1 (`javafx-controls`, `javafx-fxml`) |
+| Maven | Build tool + `javafx-maven-plugin` 0.0.8 |
+| AtlantaFX | 2.0.1 — tema `PrimerLight` |
+| Ikonli | 12.4.0 — Feather + Material2 |
+| JUnit 5 | 5.11.4 — smoke test service & UI |
+| CSS | `src/main/resources/css/kerjainaja.css` |
 
 ## Menjalankan
 
-Tidak ada instalasi paket atau proses build. Gunakan server statis agar modul JavaScript ES dapat dimuat dengan benar:
+Prasyarat: JDK 21 dan Maven 3.9+.
 
 ```bash
-cd kerjainaja
-python3 -m http.server 8000
+export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+mvn clean javafx:run
 ```
 
-Buka `http://localhost:8000/` atau `http://localhost:8000/index.html`. Alternatifnya gunakan **Live Server** di VS Code. Jangan membuka HTML langsung dengan `file://` karena impor modul dapat diblokir browser. Semua halaman dapat dibuka dengan `index.html?page=services`, dan tersedia juga berkas HTML langsung seperti `services.html`, `service-detail.html?id=SRV001`, dan `client-dashboard.html`.
+Di Linux/Windows sesuaikan `JAVA_HOME` ke lokasi JDK 21. Jangan menjalankan lewat `java -jar`; gunakan `mvn javafx:run`.
 
-## Akun demo
+## Akun Demo
 
 | Peran | Email | Password |
-|---|---|---|
+| --- | --- | --- |
 | Klien | `client@kerjainaja.demo` | `Demo1234` |
 | Penyedia jasa | `provider@kerjainaja.demo` | `Demo1234` |
 
-Klik tombol **Isi akun klien** atau **Isi akun penyedia** pada halaman masuk untuk mengisi formulir. Akun baru dapat dibuat dan dipakai kembali dengan kata sandi yang dimasukkan saat mendaftar, selama data browser belum dihapus. Jangan memakai kata sandi nyata: mekanisme ini hanya simulasi lokal, bukan autentikasi aman.
+## Pengujian
 
-## Isi proyek
+```bash
+export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+mvn test
+```
 
-| Lokasi | Isi |
-|---|---|
-| `index.html`, `*.html` | Kerangka halaman bersama dan pintu masuk URL langsung |
-| `css/style.css` | Token tampilan, komponen, halaman, dan tata letak responsif |
-| `js/core/app.js` | Perutean, header, footer, modal, toast, dan bantuan navigasi |
-| `js/core/store.js` | Penyimpanan, izin, login simulasi, penilaian, transisi pesanan |
-| `js/data/seed.js` | Data demo fiktif dan relasi antarkoleksi |
-| `js/pages/*.js` | Halaman publik, autentikasi, ruang kerja, dan akun |
-| `assets/images/*.svg` | Ilustrasi lokal untuk kategori, hero, dan favicon |
-| `tests/` | Pengujian data, rute, alur kerja, dan halaman tes browser |
+- `ServiceSmokeTest` — 10 test service layer.
+- `UiSmokeTest` — 2 test load FXML + navigasi shell + dialog (butuh display).
+- Headless: `mvn -Dtest=ServiceSmokeTest test`.
 
-Data awal mencakup 10 kategori, 48 jasa, 15 proyek, 12 penyedia, 6 klien, 25 ulasan, 35 pesanan, 12 proposal, 6 percakapan, 30 pesan, dan 15 notifikasi. Data tersimpan di `localStorage`; beberapa tahapan checkout memakai `sessionStorage`. Pembuatan ulang halaman tidak menimpa perubahan pengguna selama versi skema sama.
+## Struktur Singkat
 
-## Alur demonstrasi
+```text
+pom.xml
+src/main/java/com/kerjainaja/       # MainApp, model/, service/, controller/, util/
+src/main/resources/
+  fxml/                             # 15 layout FXML modular
+  css/kerjainaja.css
+  images/*.png
+src/test/java/com/kerjainaja/       # ServiceSmokeTest, UiSmokeTest
+```
 
-1. **Cari dan pesan jasa:** buka katalog → gunakan pencarian/filter → pilih jasa dan paket → masuk sebagai klien → isi kebutuhan dan metode pembayaran demo → buat pesanan simulasi.
-2. **Kelola pesanan:** masuk sebagai penyedia → **Pesanan masuk** → terima → mulai → perbarui progres → kirim hasil. Masuk kembali sebagai klien untuk meminta revisi atau menyelesaikan pesanan dan memberi ulasan.
-3. **Terbitkan jasa:** masuk sebagai penyedia → **Buat jasa** → isi tahap formulir → pratinjau → publikasikan. Jasa aktif muncul dalam katalog dan dapat dijeda atau diarsipkan.
-4. **Proyek dan proposal:** masuk sebagai klien → **Terbitkan proyek**. Masuk sebagai penyedia → cari proyek → kirim proposal. Kembali ke klien → **Proyek saya** → terima proposal. Kesepakatan menciptakan pesanan lintas akun.
-5. **Simpan dan kirim pesan:** simpan jasa/proyek dari katalog; buka **Item tersimpan**. Hubungi penyedia dari profil, kirim pesan, keluar, lalu masuk ke akun penerima untuk membaca dan membalas.
+## Dokumentasi
 
-Untuk mencoba alur registrasi, gunakan email baru dan pilih peran. Onboarding disimpan per tahap. Jika mencoba pesan dari akun demo, gunakan profil penyedia USR001 yang terhubung dengan akun `provider@kerjainaja.demo`.
-
-## Mengatur ulang data
-
-Masuk ke akun demo → **Pengaturan akun** → **Data demonstrasi** → **Atur ulang data demo** → konfirmasi. Tindakan ini menghapus perubahan lokal, akun baru, dan riwayat aktivitas tambahan pada browser tersebut.
-
-## Batasan simulasi
-
-Tidak ada server autentikasi, database, gateway pembayaran, email/OTP, unggahan file, verifikasi identitas, atau pesan real time. Lampiran hanya menyimpan nama, jenis, dan ukuran berkas, bukan isinya di server. Penyimpanan lokal tidak cocok untuk data sensitif dan tidak sinkron antarperangkat. Aplikasi produksi membutuhkan backend, kontrol akses di server, penyimpanan aman, sistem pembayaran dan perlindungan privasi yang sesuai. Layanan mendukung pekerjaan profesional dan pendampingan belajar yang jujur, bukan pengerjaan penilaian akademik atas nama orang lain.
-
-Lihat [TESTING.md](TESTING.md) untuk bukti pengujian dan batasannya.
+- [PROJECT.md](PROJECT.md) — gambaran proyek, tech stack, daftar library + fungsi, fitur lengkap, struktur kode, cara menjalankan.
+- [JAVAFX.md](JAVAFX.md) — arsitektur, pemetaan fitur, run guide, dan solusi error umum.
+- [AGENTS.md](AGENTS.md) — konteks ringkas untuk AI agent yang bekerja pada kode JavaFX.

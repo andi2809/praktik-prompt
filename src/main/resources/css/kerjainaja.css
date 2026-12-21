@@ -1,0 +1,953 @@
+/* KerjainAja desktop theme — layered on AtlantaFX PrimerLight */
+.root {
+    -paper: #fbfaf6;
+    -surface: #ffffff;
+    -wash: #f3f2ea;
+    -mint: #e8f0e2;
+    -ink: #151a17;
+    -secondary: #4b5751;
+    -muted: #5f6a63;
+    -line: #dcdcd2;
+    -control-line: #7d8a80;
+    -forest: #0e3f34;
+    -green: #0b6b21;
+    -green-hover: #08551a;
+    -danger: #a4271b;
+    -warning: #8a5a05;
+    -success: #146c2e;
+    -info: #1a4fa0;
+    -star: #b77c00;
+    -fx-font-family: "System";
+    -fx-font-size: 14px;
+    -fx-background-color: -paper;
+    -fx-text-fill: -ink;
+}
+
+.ka-shell {
+    -fx-background-color: -paper;
+}
+
+/* ---------- Top bar ---------- */
+.ka-topbar {
+    -fx-background-color: -surface;
+    -fx-border-color: transparent transparent -line transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 24 12 24;
+    -fx-spacing: 16;
+    -fx-alignment: CENTER_LEFT;
+}
+.ka-brand {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4 8 4 0;
+    -fx-cursor: hand;
+}
+.ka-brand-mark {
+    -fx-background-color: -forest;
+    -fx-background-radius: 7;
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+    -fx-max-width: 32;
+    -fx-max-height: 32;
+    -fx-alignment: CENTER;
+}
+.ka-brand-mark-text {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+.ka-brand-text {
+    -fx-font-size: 21px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -ink;
+}
+.ka-brand-accent {
+    -fx-text-fill: -green;
+}
+.ka-nav-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-padding: 9 12 9 12;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -secondary;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 7;
+}
+.ka-nav-btn:hover {
+    -fx-background-color: -wash;
+    -fx-text-fill: -ink;
+}
+.ka-nav-btn.active {
+    -fx-background-color: -mint;
+    -fx-text-fill: -forest;
+}
+.ka-search {
+    -fx-background-color: -wash;
+    -fx-background-radius: 10;
+    -fx-padding: 0 12 0 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 8;
+    -fx-border-color: transparent;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+.ka-search:focused-within,
+.ka-search-focused {
+    -fx-background-color: -surface;
+    -fx-border-color: -green;
+}
+.ka-search-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 9 0 9 0;
+    -fx-font-size: 13px;
+    -fx-prompt-text-fill: -muted;
+}
+.ka-search-field:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.ka-icon-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-padding: 9;
+    -fx-cursor: hand;
+    -fx-min-width: 38;
+    -fx-min-height: 38;
+}
+.ka-icon-btn:hover {
+    -fx-background-color: -wash;
+}
+.ka-cart-btn {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 10;
+    -fx-spacing: 7;
+    -fx-cursor: hand;
+}
+.ka-cart-btn:hover {
+    -fx-border-color: -control-line;
+}
+.ka-cart-badge {
+    -fx-background-color: -green;
+    -fx-background-radius: 999;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 1 6 1 6;
+    -fx-min-width: 20;
+    -fx-alignment: CENTER;
+}
+.ka-avatar {
+    -fx-background-color: -mint;
+    -fx-background-radius: 999;
+    -fx-text-fill: -forest;
+    -fx-font-weight: bold;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+    -fx-max-width: 36;
+    -fx-max-height: 36;
+    -fx-alignment: CENTER;
+    -fx-cursor: hand;
+}
+.ka-avatar-sm {
+    -fx-min-width: 26;
+    -fx-min-height: 26;
+    -fx-max-width: 26;
+    -fx-max-height: 26;
+    -fx-font-size: 11px;
+}
+.ka-avatar-lg {
+    -fx-min-width: 56;
+    -fx-min-height: 56;
+    -fx-max-width: 56;
+    -fx-max-height: 56;
+    -fx-font-size: 19px;
+}
+.menu-button.ka-avatar {
+    -fx-padding: 0;
+    -fx-alignment: CENTER;
+}
+.menu-button.ka-avatar > .label {
+    -fx-text-fill: -forest;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+}
+.menu-button.ka-avatar > .arrow-button {
+    -fx-padding: 0;
+    -fx-max-width: 0;
+}
+.menu-button.ka-avatar > .arrow-button > .arrow {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+.ka-user-menu {
+    -fx-font-size: 12px;
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(16,34,27,.12), 18, 0, 0, 6);
+}
+.ka-menu-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-padding: 8 14 8 10;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 9;
+    -fx-text-fill: -ink;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+    -fx-max-width: Infinity;
+}
+.ka-menu-item:hover {
+    -fx-background-color: -wash;
+}
+
+/* ---------- Layout / typography ---------- */
+.ka-scroll {
+    -fx-background-color: transparent;
+    -fx-background: -paper;
+    -fx-border-color: transparent;
+}
+.ka-scroll > .viewport {
+    -fx-background-color: -paper;
+}
+.ka-scroll .scroll-bar:vertical,
+.ka-scroll .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-width: 9;
+    -fx-pref-height: 9;
+}
+.ka-scroll .scroll-bar .thumb {
+    -fx-background-color: #c8d0c8;
+    -fx-background-radius: 8;
+    -fx-background-insets: 2;
+}
+.ka-scroll .scroll-bar .track,
+.ka-scroll .scroll-bar .increment-button,
+.ka-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+.ka-page {
+    -fx-padding: 28 32 64 32;
+    -fx-spacing: 24;
+    -fx-max-width: 1280;
+}
+.ka-page-head {
+    -fx-spacing: 6;
+}
+.ka-eyebrow {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -green;
+    -fx-letter-spacing: 0.6px;
+}
+.ka-h1 {
+    -fx-font-size: 30px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -ink;
+}
+.ka-h2 {
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -ink;
+}
+.ka-h3 {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+}
+.ka-muted {
+    -fx-text-fill: -muted;
+    -fx-font-size: 13px;
+}
+.ka-secondary {
+    -fx-text-fill: -secondary;
+}
+.ka-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: -secondary;
+    -fx-wrap-text: true;
+}
+.ka-section-head {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 8;
+}
+.ka-spacer {
+    -fx-hgrow: ALWAYS;
+}
+.ka-divider {
+    -fx-background-color: -line;
+    -fx-pref-height: 1;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+}
+
+/* ---------- Hero ---------- */
+.ka-hero {
+    -fx-background-color: -forest;
+    -fx-background-radius: 16;
+    -fx-padding: 30 32 30 32;
+    -fx-spacing: 16;
+    -fx-alignment: CENTER_LEFT;
+}
+.ka-hero-eyebrow {
+    -fx-text-fill: #b9d8c1;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.ka-hero-title {
+    -fx-text-fill: white;
+    -fx-font-size: 30px;
+    -fx-font-weight: 800;
+    -fx-wrap-text: true;
+}
+.ka-hero-sub {
+    -fx-text-fill: #d4e4d8;
+    -fx-font-size: 14px;
+    -fx-wrap-text: true;
+}
+.ka-hero-stat-value {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.ka-hero-stat-label {
+    -fx-text-fill: #b9d8c1;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Cards / product ---------- */
+.ka-card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -line;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-padding: 18;
+}
+.ka-card:hover {
+    -fx-border-color: #c3ccc2;
+}
+.ka-product-card {
+    -fx-padding: 12;
+    -fx-min-width: 245;
+    -fx-max-width: 245;
+    -fx-pref-width: 245;
+    -fx-spacing: 10;
+}
+.ka-product-image-wrap {
+    -fx-background-color: -wash;
+    -fx-background-radius: 10;
+    -fx-min-height: 148;
+    -fx-max-height: 148;
+    -fx-cursor: hand;
+}
+.ka-product-image {
+    -fx-background-radius: 10;
+}
+.ka-product-body {
+    -fx-spacing: 7;
+}
+.ka-product-top {
+    -fx-alignment: CENTER_LEFT;
+}
+.ka-product-category {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -green;
+}
+.ka-product-title {
+    -fx-font-size: 14.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+    -fx-wrap-text: true;
+}
+.ka-product-title:hover {
+    -fx-text-fill: -forest;
+}
+.ka-product-desc {
+    -fx-font-size: 12px;
+    -fx-text-fill: -muted;
+    -fx-wrap-text: true;
+}
+.ka-product-provider {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 6;
+}
+.ka-product-provider-name {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -secondary;
+}
+.ka-product-footer {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 6;
+    -fx-padding: 4 0 0 0;
+}
+.ka-price {
+    -fx-font-size: 15px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -ink;
+}
+.ka-price-lg {
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -ink;
+}
+.ka-rating {
+    -fx-font-size: 12px;
+    -fx-text-fill: -secondary;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 3;
+}
+.ka-heart-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4;
+    -fx-cursor: hand;
+    -fx-text-fill: -muted;
+}
+.ka-heart-btn:hover {
+    -fx-text-fill: -danger;
+}
+.ka-heart-btn.saved {
+    -fx-text-fill: -danger;
+}
+
+/* ---------- Buttons / chips / badges ---------- */
+.ka-btn {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-border-color: -line;
+    -fx-padding: 9 15 9 15;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 7;
+}
+.ka-btn:hover {
+    -fx-background-color: -wash;
+}
+.ka-btn-primary {
+    -fx-background-color: -green;
+    -fx-border-color: -green;
+    -fx-text-fill: white;
+}
+.ka-btn-primary:hover {
+    -fx-background-color: -green-hover;
+    -fx-border-color: -green-hover;
+}
+.ka-btn-outline {
+    -fx-background-color: transparent;
+    -fx-border-color: -forest;
+    -fx-text-fill: -forest;
+}
+.ka-btn-outline:hover {
+    -fx-background-color: -mint;
+}
+.ka-btn-ghost {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -secondary;
+}
+.ka-btn-ghost:hover {
+    -fx-background-color: -wash;
+    -fx-text-fill: -ink;
+}
+.ka-btn-danger {
+    -fx-background-color: -danger;
+    -fx-border-color: -danger;
+    -fx-text-fill: white;
+}
+.ka-btn-danger:hover {
+    -fx-background-color: #8a1f15;
+}
+.ka-btn-sm {
+    -fx-padding: 6 10 6 10;
+    -fx-font-size: 12px;
+}
+.ka-btn-block {
+    -fx-max-width: Infinity;
+    -fx-alignment: CENTER;
+}
+.ka-btn:disabled {
+    -fx-opacity: 0.45;
+}
+.ka-chip {
+    -fx-background-color: -wash;
+    -fx-background-radius: 999;
+    -fx-text-fill: -secondary;
+    -fx-font-size: 11px;
+    -fx-padding: 3 9 3 9;
+}
+.ka-chip-active {
+    -fx-background-color: -mint;
+    -fx-text-fill: -forest;
+    -fx-border-color: #b9d4bd;
+    -fx-border-radius: 999;
+}
+.ka-chip-btn {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 6 12 6 12;
+    -fx-font-size: 12px;
+    -fx-text-fill: -secondary;
+    -fx-cursor: hand;
+}
+.ka-chip-btn:hover {
+    -fx-background-color: -wash;
+}
+.ka-chip-btn.active {
+    -fx-background-color: -forest;
+    -fx-border-color: -forest;
+    -fx-text-fill: white;
+}
+.ka-badge {
+    -fx-background-color: -wash;
+    -fx-background-radius: 999;
+    -fx-border-color: -line;
+    -fx-border-radius: 999;
+    -fx-padding: 3 9 3 9;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -secondary;
+}
+.ka-badge-success {
+    -fx-background-color: #edf7ee;
+    -fx-border-color: #c3dfc8;
+    -fx-text-fill: -success;
+}
+.ka-badge-warning {
+    -fx-background-color: #fff8e8;
+    -fx-border-color: #e4d3a4;
+    -fx-text-fill: -warning;
+}
+.ka-badge-error {
+    -fx-background-color: #fff1f0;
+    -fx-border-color: #edc3bd;
+    -fx-text-fill: -danger;
+}
+.ka-badge-info {
+    -fx-background-color: #eef4ff;
+    -fx-border-color: #c9daf8;
+    -fx-text-fill: -info;
+}
+
+/* ---------- Forms ---------- */
+.ka-field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -secondary;
+}
+.ka-field {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -control-line;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 10 12 10 12;
+    -fx-font-size: 13px;
+    -fx-text-fill: -ink;
+    -fx-prompt-text-fill: -muted;
+}
+.ka-field:focused {
+    -fx-border-color: -green;
+    -fx-effect: dropshadow(gaussian, rgba(11,107,33,.16), 6, 0, 0, 0);
+}
+.ka-textarea {
+    -fx-padding: 10 12 10 12;
+}
+.ka-textarea .content {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.ka-error {
+    -fx-text-fill: -danger;
+    -fx-font-size: 12px;
+}
+.ka-invalid {
+    -fx-border-color: -danger;
+}
+.ka-form-grid {
+    -fx-hgap: 14;
+    -fx-vgap: 14;
+}
+
+/* ---------- Filter / toolbar / empty ---------- */
+.ka-toolbar {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 10;
+}
+.ka-filter-row {
+    -fx-spacing: 10;
+    -fx-alignment: CENTER_LEFT;
+}
+.ka-combo {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -line;
+    -fx-border-radius: 8;
+    -fx-font-size: 13px;
+    -fx-padding: 3 4 3 4;
+}
+.ka-combo .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -ink;
+    -fx-font-size: 13px;
+}
+.ka-flow {
+    -fx-hgap: 18;
+    -fx-vgap: 18;
+}
+.ka-empty {
+    -fx-alignment: CENTER;
+    -fx-spacing: 10;
+    -fx-padding: 48 24 48 24;
+    -fx-background-color: -surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -line;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+}
+.ka-empty-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+.ka-empty-text {
+    -fx-text-fill: -muted;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Cart slide-over ---------- */
+.ka-scrim {
+    -fx-background-color: rgba(8, 20, 16, 0.42);
+}
+.ka-cart-panel {
+    -fx-background-color: -surface;
+    -fx-border-color: -line transparent transparent -line;
+    -fx-border-width: 0 0 0 1;
+    -fx-padding: 22;
+    -fx-spacing: 14;
+    -fx-effect: dropshadow(gaussian, rgba(16,34,27,.18), 32, 0, -8, 0);
+    -fx-max-width: 390;
+    -fx-pref-width: 390;
+}
+.ka-cart-header {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 8;
+}
+.ka-cart-list {
+    -fx-spacing: 10;
+}
+.ka-cart-item {
+    -fx-background-color: -paper;
+    -fx-background-radius: 10;
+    -fx-border-color: -line;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+    -fx-spacing: 8;
+}
+.ka-cart-item-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+.ka-cart-footer {
+    -fx-spacing: 10;
+    -fx-padding: 14 0 0 0;
+    -fx-border-color: -line transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+.ka-summary-row {
+    -fx-alignment: CENTER_LEFT;
+}
+.ka-summary-total {
+    -fx-font-size: 18px;
+    -fx-font-weight: 800;
+}
+
+/* ---------- Dialogs ---------- */
+.ka-dialog {
+    -fx-background-color: -paper;
+    -fx-padding: 24;
+    -fx-spacing: 16;
+    -fx-background-radius: 14;
+}
+.ka-dialog-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -ink;
+}
+.ka-dialog .dialog-pane {
+    -fx-background-color: -paper;
+    -fx-padding: 20;
+}
+.ka-dialog .header-panel {
+    -fx-background-color: -paper;
+}
+.ka-dialog .content {
+    -fx-padding: 8 0 0 0;
+}
+.ka-dialog-actions {
+    -fx-alignment: CENTER_RIGHT;
+    -fx-spacing: 8;
+}
+.ka-package-option {
+    -fx-background-color: -surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -line;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+    -fx-spacing: 4;
+    -fx-cursor: hand;
+}
+.ka-package-option:hover {
+    -fx-border-color: -control-line;
+}
+.ka-package-option.selected {
+    -fx-border-color: -forest;
+    -fx-background-color: #f4f8f2;
+}
+.ka-detail-layout {
+    -fx-spacing: 24;
+}
+.ka-detail-main {
+    -fx-spacing: 16;
+    -fx-hgrow: ALWAYS;
+}
+.ka-detail-side {
+    -fx-spacing: 12;
+    -fx-min-width: 320;
+    -fx-max-width: 320;
+    -fx-pref-width: 320;
+}
+.ka-order-side {
+    -fx-spacing: 10;
+}
+
+/* ---------- Lists / orders / messages ---------- */
+.ka-list {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.ka-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 4 0 4 0;
+}
+.ka-list .list-cell:selected .ka-list-card,
+.ka-list .list-cell:hover .ka-list-card {
+    -fx-border-color: #c3ccc2;
+}
+.ka-list-card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -line;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 14;
+    -fx-spacing: 6;
+}
+.ka-order-row {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 12;
+}
+.ka-order-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+.ka-timeline-item {
+    -fx-spacing: 2;
+    -fx-padding: 0 0 0 12;
+    -fx-border-color: transparent transparent transparent -line;
+    -fx-border-width: 0 0 0 2;
+}
+.ka-progress {
+    -fx-accent: -green;
+}
+.ka-progress .track {
+    -fx-background-color: -wash;
+    -fx-background-radius: 999;
+}
+.ka-progress .bar {
+    -fx-background-color: -green;
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+.ka-chat-layout {
+    -fx-spacing: 16;
+}
+.ka-conversation-list {
+    -fx-min-width: 270;
+    -fx-max-width: 270;
+}
+.ka-conversation-card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -line;
+    -fx-border-radius: 12;
+    -fx-padding: 12;
+    -fx-spacing: 4;
+    -fx-cursor: hand;
+}
+.ka-conversation-card:hover,
+.ka-conversation-card.active {
+    -fx-background-color: -mint;
+    -fx-border-color: #b9d4bd;
+}
+.ka-chat-panel {
+    -fx-background-color: -surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -line;
+    -fx-border-radius: 14;
+    -fx-padding: 16;
+    -fx-spacing: 12;
+    -fx-hgrow: ALWAYS;
+}
+.ka-chat-messages {
+    -fx-spacing: 8;
+    -fx-padding: 4;
+}
+.ka-bubble {
+    -fx-background-radius: 12 12 12 3;
+    -fx-padding: 9 12 9 12;
+    -fx-font-size: 13px;
+    -fx-background-color: -wash;
+    -fx-text-fill: -ink;
+    -fx-max-width: 460;
+}
+.ka-bubble-mine {
+    -fx-background-color: -mint;
+    -fx-background-radius: 12 12 3 12;
+}
+.ka-bubble-meta {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: -muted;
+}
+.ka-bubble-row-mine {
+    -fx-alignment: CENTER_RIGHT;
+}
+.ka-bubble-row-other {
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* ---------- Toast ---------- */
+.ka-toast-host {
+    -fx-padding: 22;
+    -fx-spacing: 10;
+}
+.ka-toast {
+    -fx-background-color: -forest;
+    -fx-background-radius: 10;
+    -fx-padding: 12 16 12 14;
+    -fx-spacing: 9;
+    -fx-alignment: CENTER_LEFT;
+    -fx-effect: dropshadow(gaussian, rgba(16,34,27,.24), 20, 0, 0, 8);
+    -fx-max-width: 390;
+}
+.ka-toast-text {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+}
+.ka-toast-error {
+    -fx-background-color: -danger;
+}
+.ka-toast-info {
+    -fx-background-color: -info;
+}
+.ka-toast-warning {
+    -fx-background-color: -warning;
+}
+
+/* ---------- Profile / settings / misc ---------- */
+.ka-profile-header {
+    -fx-spacing: 14;
+    -fx-alignment: CENTER_LEFT;
+}
+.ka-metric-row {
+    -fx-spacing: 14;
+}
+.ka-metric-card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -line;
+    -fx-border-radius: 12;
+    -fx-padding: 16;
+    -fx-spacing: 4;
+    -fx-min-width: 170;
+    -fx-hgrow: ALWAYS;
+}
+.ka-metric-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -ink;
+}
+.ka-metric-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -muted;
+}
+.ka-tab-bar {
+    -fx-spacing: 6;
+    -fx-alignment: CENTER_LEFT;
+}
+.ka-table {
+    -fx-background-color: transparent;
+    -fx-border-color: -line;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+.ka-table .column-header-background {
+    -fx-background-color: -wash;
+    -fx-background-radius: 12 12 0 0;
+}
+.ka-table .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -line transparent;
+    -fx-padding: 8;
+}
+.ka-table .column-header .label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -secondary;
+}
+.ka-table .table-row-cell {
+    -fx-background-color: -surface;
+    -fx-border-color: transparent transparent -line transparent;
+    -fx-cell-size: 46;
+}
+.ka-table .table-row-cell:hover {
+    -fx-background-color: -wash;
+}
+.ka-table .table-row-cell:selected {
+    -fx-background-color: -mint;
+}
+.ka-table .table-cell {
+    -fx-border-color: transparent;
+    -fx-text-fill: -ink;
+    -fx-padding: 0 10 0 10;
+    -fx-alignment: CENTER_LEFT;
+}
+.ka-footer {
+    -fx-background-color: #123c36;
+    -fx-padding: 20 32 20 32;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 12;
+}
+.ka-footer-text {
+    -fx-text-fill: #cfe3d3;
+    -fx-font-size: 12px;
+}

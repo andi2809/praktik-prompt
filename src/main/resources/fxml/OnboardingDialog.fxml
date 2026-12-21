@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="root" prefWidth="500.0" spacing="14.0" styleClass="ka-dialog"
+      fx:controller="com.kerjainaja.controller.OnboardingDialogController" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1">
+    <VBox spacing="4.0">
+        <Label styleClass="ka-eyebrow" text="ONBOARDING"/>
+        <Label fx:id="titleLabel" styleClass="ka-dialog-title" text="Lengkapi profilmu"/>
+        <Label fx:id="subtitleLabel" styleClass="ka-muted" text="Ceritakan sedikit tentang dirimu agar pengalaman lebih relevan." wrapText="true"/>
+    </VBox>
+
+    <VBox spacing="5.0">
+        <Label styleClass="ka-field-label" text="Lokasi"/>
+        <TextField fx:id="locationField" promptText="Contoh: Jakarta" styleClass="ka-field"/>
+    </VBox>
+
+    <VBox fx:id="providerBox" spacing="10.0">
+        <VBox spacing="5.0">
+            <Label styleClass="ka-field-label" text="Universitas"/>
+            <TextField fx:id="universityField" promptText="Nama universitas" styleClass="ka-field"/>
+        </VBox>
+        <VBox spacing="5.0">
+            <Label styleClass="ka-field-label" text="Gelar / keahlian profesional"/>
+            <TextField fx:id="titleField" promptText="Contoh: Desainer UI/UX" styleClass="ka-field"/>
+        </VBox>
+        <VBox spacing="5.0">
+            <Label styleClass="ka-field-label" text="Keahlian (pisahkan dengan koma)"/>
+            <TextField fx:id="skillsField" promptText="Figma, Riset Pengguna" styleClass="ka-field"/>
+        </VBox>
+        <VBox spacing="5.0">
+            <Label styleClass="ka-field-label" text="Biografi singkat"/>
+            <TextArea fx:id="bioArea" prefRowCount="3" styleClass="ka-field, ka-textarea" wrapText="true"/>
+        </VBox>
+    </VBox>
+
+    <VBox fx:id="clientBox" managed="false" spacing="5.0" visible="false">
+        <Label styleClass="ka-field-label" text="Minat kategori"/>
+        <TextField fx:id="interestsField" promptText="Contoh: Desain Grafis, Pemrograman &amp; IT" styleClass="ka-field"/>
+    </VBox>
+
+    <Label fx:id="errorLabel" managed="false" styleClass="ka-error" wrapText="true"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="8.0" styleClass="ka-dialog-actions">
+        <Button onAction="#handleSave" styleClass="ka-btn, ka-btn-primary" text="Simpan &amp; mulai"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="root" prefWidth="620.0" spacing="14.0" styleClass="ka-dialog"
+      fx:controller="com.kerjainaja.controller.CheckoutModalController" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1">
+    <VBox spacing="4.0">
+        <Label styleClass="ka-eyebrow" text="CHECKOUT SIMULASI"/>
+        <Label styleClass="ka-dialog-title" text="Selesaikan pesananmu"/>
+        <Label styleClass="ka-muted" text="Pesanan akan dibuat per jasa dalam keranjang dan diteruskan ke penyedia." wrapText="true"/>
+    </VBox>
+
+    <VBox fx:id="summaryBox" spacing="6.0" styleClass="ka-card"/>
+
+    <VBox spacing="6.0">
+        <Label styleClass="ka-field-label" text="Kebutuhan / brief"/>
+        <TextArea fx:id="requirementsArea" prefRowCount="4" promptText="Ceritakan tujuan, referensi, dan hasil yang diharapkan (min. 10 karakter)"
+                  styleClass="ka-field, ka-textarea" wrapText="true"/>
+    </VBox>
+
+    <VBox spacing="6.0">
+        <Label styleClass="ka-field-label" text="Metode pembayaran (simulasi)"/>
+        <ComboBox fx:id="paymentCombo" maxWidth="Infinity" styleClass="ka-combo"/>
+    </VBox>
+
+    <Label fx:id="errorLabel" managed="false" styleClass="ka-error" wrapText="true"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="8.0" styleClass="ka-dialog-actions">
+        <Button onAction="#handleCancel" styleClass="ka-btn, ka-btn-ghost" text="Batal"/>
+        <Button onAction="#handleConfirm" styleClass="ka-btn, ka-btn-primary" text="Buat Pesanan"/>
+    </HBox>
+</VBox>

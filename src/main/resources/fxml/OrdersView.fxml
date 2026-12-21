@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="root" spacing="16.0" styleClass="ka-orders-view"
+      fx:controller="com.kerjainaja.controller.OrdersController" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1">
+    <VBox spacing="4.0">
+        <Label styleClass="ka-eyebrow" text="TRANSAKSI"/>
+        <Label fx:id="titleLabel" styleClass="ka-h1" text="Pesanan Saya"/>
+        <Label fx:id="subtitleLabel" styleClass="ka-subtitle" wrapText="true"
+               text="Pantau status pesanan jasa yang kamu buat."/>
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="ka-toolbar">
+        <ComboBox fx:id="statusFilter" prefWidth="240.0" styleClass="ka-combo"/>
+        <Label fx:id="countLabel" styleClass="ka-muted"/>
+    </HBox>
+
+    <VBox fx:id="ordersList" spacing="10.0"/>
+
+    <VBox fx:id="emptyBox" spacing="10.0" styleClass="ka-empty">
+        <Label fx:id="emptyTitleLabel" styleClass="ka-empty-title" text="Belum ada pesanan."/>
+        <Label fx:id="emptyTextLabel" styleClass="ka-empty-text" wrapText="true"
+               text="Pesanan yang kamu buat akan muncul di sini."/>
+    </VBox>
+</VBox>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="root" prefWidth="440.0" spacing="14.0" styleClass="ka-dialog"
+      fx:controller="com.kerjainaja.controller.AuthDialogController" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1">
+    <VBox spacing="4.0">
+        <Label styleClass="ka-eyebrow" text="AKUN DEMO KERJAINAJA"/>
+        <Label fx:id="headingLabel" styleClass="ka-dialog-title" text="Masuk ke akunmu"/>
+        <Label fx:id="subheadingLabel" styleClass="ka-muted"
+               text="Data tersimpan lokal di memori aplikasi. Jangan gunakan kata sandi nyata." wrapText="true"/>
+    </VBox>
+
+    <HBox spacing="6.0" styleClass="ka-tab-bar">
+        <Button fx:id="modeLoginBtn" onAction="#showLoginMode" styleClass="ka-chip-btn, active" text="Masuk"/>
+        <Button fx:id="modeRegisterBtn" onAction="#showRegisterMode" styleClass="ka-chip-btn" text="Daftar baru"/>
+    </HBox>
+
+    <StackPane fx:id="formStack">
+        <VBox fx:id="loginPane" spacing="10.0">
+            <VBox spacing="5.0">
+                <Label styleClass="ka-field-label" text="Email"/>
+                <TextField fx:id="loginEmail" promptText="nama@email.com" styleClass="ka-field"/>
+            </VBox>
+            <VBox spacing="5.0">
+                <Label styleClass="ka-field-label" text="Password"/>
+                <PasswordField fx:id="loginPassword" promptText="Demo1234" styleClass="ka-field"/>
+            </VBox>
+            <HBox spacing="8.0">
+                <Button onAction="#fillClientDemo" styleClass="ka-btn, ka-btn-sm" text="Isi akun klien"/>
+                <Button onAction="#fillProviderDemo" styleClass="ka-btn, ka-btn-sm" text="Isi akun penyedia"/>
+            </HBox>
+            <Label styleClass="ka-muted" text="Akun demo: client@kerjainaja.demo / provider@kerjainaja.demo · password Demo1234" wrapText="true"/>
+        </VBox>
+
+        <VBox fx:id="registerPane" managed="false" spacing="10.0" visible="false">
+            <VBox spacing="5.0">
+                <Label styleClass="ka-field-label" text="Nama lengkap"/>
+                <TextField fx:id="registerName" promptText="Nama sesuai profil" styleClass="ka-field"/>
+            </VBox>
+            <VBox spacing="5.0">
+                <Label styleClass="ka-field-label" text="Email"/>
+                <TextField fx:id="registerEmail" promptText="nama@email.com" styleClass="ka-field"/>
+            </VBox>
+            <HBox spacing="10.0">
+                <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                    <Label styleClass="ka-field-label" text="Peran"/>
+                    <ComboBox fx:id="registerRole" maxWidth="Infinity" styleClass="ka-combo"/>
+                </VBox>
+                <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                    <Label styleClass="ka-field-label" text="Password (min. 8)"/>
+                    <PasswordField fx:id="registerPassword" styleClass="ka-field"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </StackPane>
+
+    <Label fx:id="errorLabel" managed="false" styleClass="ka-error" wrapText="true"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="8.0" styleClass="ka-dialog-actions">
+        <Button onAction="#handleCancel" styleClass="ka-btn, ka-btn-ghost" text="Batal"/>
+        <Button fx:id="submitBtn" onAction="#handleSubmit" styleClass="ka-btn, ka-btn-primary" text="Masuk"/>
+    </HBox>
+</VBox>
